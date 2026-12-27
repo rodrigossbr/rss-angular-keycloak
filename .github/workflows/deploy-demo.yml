@@ -31,17 +31,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Inject KEYCLOAK_URL variable (when configured in Repository Variables)
-        if: ${{ vars.KEYCLOAK_URL != '' }}
+      - name: Inject KEYCLOAK_URL (from Repository Variables or Secrets)
         env:
-          KEYCLOAK_URL: ${{ vars.KEYCLOAK_URL }}
+          KEYCLOAK_URL: ${{ vars.KEYCLOAK_URL || secrets.KEYCLOAK_URL }}
         run: |
-          node -e "
-            const fs = require('fs');
-            const file = 'src/environments/environment.gh-pages.ts';
-            const content = fs.readFileSync(file, 'utf8').replace(/url:\s*'[^']*'/, \"url: '\" + process.env.KEYCLOAK_URL + \"'\");
-            fs.writeFileSync(file, content, 'utf8');
-          "
+          if [ -n "$KEYCLOAK_URL" ]; then
+            node <<'EOF'
+          const fs = require('fs');
+          const file = 'src/environments/environment.gh-pages.ts';
+          const url = process.env.KEYCLOAK_URL.trim().replace(/\/+$/, '');
+          const content = fs.readFileSync(file, 'utf8').replace(/url:\s*'[^']*'/, `url: '${url}'`);
+          fs.writeFileSync(file, content, 'utf8');
+          console.log('Updated environment.gh-pages.ts with KEYCLOAK_URL.');
+          EOF
+          else
+            echo "Warning: KEYCLOAK_URL is not set in Actions Variables or Secrets; using value from environment.gh-pages.ts."
+          fi
 
       - name: Build Angular app for GitHub Pages (Keycloak Cloud Run)
         run: npm run build:gh-pages
