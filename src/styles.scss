@@ -173,12 +173,6 @@ a:hover {
   border-color: rgba(16, 185, 129, 0.3);
 }
 
-.rss-badge-warning {
-  background: var(--rss-warning-bg);
-  color: var(--rss-warning);
-  border-color: rgba(245, 158, 11, 0.3);
-}
-
 .rss-badge-danger {
   background: var(--rss-danger-bg);
   color: var(--rss-danger);
@@ -234,16 +228,6 @@ a:hover {
 
 .rss-btn-secondary:hover:not(:disabled) {
   border-color: var(--rss-border-strong);
-}
-
-.rss-btn-danger {
-  background: var(--rss-danger-bg);
-  color: var(--rss-danger);
-  border-color: rgba(239, 68, 68, 0.32);
-}
-
-.rss-btn-danger:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.22);
 }
 
 .rss-code-block {

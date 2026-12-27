@@ -21,7 +21,7 @@
 - **100% Real Keycloak 26 OIDC (`Authorization Code Flow + PKCE S256`):** Both local development (Docker Compose) and the live GitHub Pages demo authenticate against a real **Keycloak 26** instance (deployed on **Google Cloud Run Always Free Tier** with an optimized pre-built image).
 - **Silent SSO & Auto-Refresh:** Transparent session check via `public/silent-check-sso.html` (subpath-aware via `document.baseURI`) and `withAutoRefreshToken()`.
 - **End-to-End RBAC:** Functional `authGuard`, `redirectGuard`, `roleGuard` (redirecting unauthorized users to `/forbidden` HTTP 403), and a Signals-driven `*appHasRole` structural directive.
-- **HTTP Bearer Interceptor + API Tester:** `authBearerInterceptor` attaches the real Keycloak `Authorization: Bearer <token>` header to `/api/*` requests, verifiable live via `GET /api/profile` (200) and `GET /api/admin/audit` (200 for `admin` / 403 for `user`).
+- **HTTP Bearer Interceptor + Real Keycloak OIDC Endpoints:** `authBearerInterceptor` attaches the real Keycloak `Authorization: Bearer <token>` header to `GET /protocol/openid-connect/userinfo`, alongside live OIDC Discovery (`/.well-known/openid-configuration`).
 - **JWT Claims & Session Inspector:** View color-coded Base64URL JWT segments, decoded Keycloak claims, live expiration countdown, and 1-click Force Token Refresh.
 - **Reactive State with [`@rssbr/state-store`](https://www.npmjs.com/package/@rssbr/state-store):** Both `AuthService` and `ThemeService` (Dark/Light) persist to `localStorage` with real-time **cross-tab synchronization** (`syncTabs: true`).
 

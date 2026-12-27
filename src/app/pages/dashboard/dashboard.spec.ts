@@ -1,17 +1,24 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { vi } from 'vitest';
-import { authBearerInterceptor, AuthService, mockApiInterceptor } from '@core/auth';
+import { authBearerInterceptor, AuthService } from '@core/auth';
 import {
   createMockKeycloak,
   MockKeycloakInstance,
   provideMockKeycloak,
 } from '@core/auth/testing/keycloak-test.mock';
+import { environment } from '@env/environment';
+import { vi } from 'vitest';
 import { Dashboard } from './dashboard';
 
 describe('Dashboard', () => {
   let keycloak: MockKeycloakInstance;
+  let httpTesting: HttpTestingController;
+
+  const realmBaseUrl = `${environment.keycloak.url}/realms/${environment.keycloak.realm}`;
+  const userInfoUrl = `${realmBaseUrl}/protocol/openid-connect/userinfo`;
+  const discoveryUrl = `${realmBaseUrl}/.well-known/openid-configuration`;
 
   beforeEach(async () => {
     localStorage.clear();
@@ -21,18 +28,21 @@ describe('Dashboard', () => {
       providers: [
         provideRouter([]),
         provideMockKeycloak(keycloak),
-        provideHttpClient(withInterceptors([authBearerInterceptor, mockApiInterceptor])),
+        provideHttpClient(withInterceptors([authBearerInterceptor])),
+        provideHttpClientTesting(),
       ],
     }).compileComponents();
+    httpTesting = TestBed.inject(HttpTestingController);
   });
 
   afterEach(() => {
+    httpTesting.verify();
     vi.useRealTimers();
     localStorage.clear();
     vi.restoreAllMocks();
   });
 
-  it('should render identity, countdown, RBAC card, token refresh, and protected API calls', async () => {
+  it('should render identity, countdown, RBAC card, token refresh, and live Keycloak OIDC calls', async () => {
     vi.useFakeTimers();
     const auth = TestBed.inject(AuthService);
     keycloak.authenticateAs('admin');
@@ -50,21 +60,26 @@ describe('Dashboard', () => {
 
     const component = fixture.componentInstance as unknown as {
       forceRefresh: () => Promise<void>;
-      testProfileEndpoint: () => Promise<void>;
-      testAdminEndpoint: () => Promise<void>;
+      testUserInfoEndpoint: () => Promise<void>;
+      testOpenIdConfigEndpoint: () => Promise<void>;
     };
 
     await component.forceRefresh();
     fixture.detectChanges();
     expect(el.textContent).toContain('Access Token renovado com sucesso');
 
-    await component.testProfileEndpoint();
+    const userInfoPromise = component.testUserInfoEndpoint();
+    httpTesting.expectOne(userInfoUrl).flush({ preferred_username: 'admin' });
+    await userInfoPromise;
     fixture.detectChanges();
     expect(el.textContent).toContain('HTTP 200');
+    expect(el.textContent).toContain('Authorization: Bearer');
 
-    await component.testAdminEndpoint();
+    const discoveryPromise = component.testOpenIdConfigEndpoint();
+    httpTesting.expectOne(discoveryUrl).flush({ issuer: realmBaseUrl });
+    await discoveryPromise;
     fixture.detectChanges();
-    expect(el.textContent).toContain('granted');
+    expect(el.textContent).toContain(realmBaseUrl);
 
     keycloak.updateToken.mockResolvedValueOnce(false);
     await component.forceRefresh();
@@ -75,10 +90,6 @@ describe('Dashboard', () => {
     auth.syncUser();
     fixture.detectChanges();
     expect(el.textContent).toContain('Perfil sem role');
-
-    await component.testAdminEndpoint();
-    fixture.detectChanges();
-    expect(el.textContent).toContain('HTTP 403');
 
     keycloak.tokenParsed = { preferred_username: 'no-exp', realm_access: { roles: ['user'] } };
     auth.syncUser();

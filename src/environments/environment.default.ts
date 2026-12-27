@@ -2,7 +2,6 @@ import packageJson from '../../package.json';
 
 export interface AppEnvironment {
   readonly production: boolean;
-  readonly apiBaseUrl: string;
   readonly keycloak: {
     readonly url: string;
     readonly realm: string;
@@ -13,7 +12,6 @@ export interface AppEnvironment {
 
 export const environment: AppEnvironment = {
   production: false,
-  apiBaseUrl: '/api',
   keycloak: {
     url: 'http://localhost:8080',
     realm: 'RssRealm',

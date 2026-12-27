@@ -76,19 +76,19 @@ export class Dashboard implements OnDestroy {
     }
   }
 
-  protected async testProfileEndpoint(): Promise<void> {
+  protected async testUserInfoEndpoint(): Promise<void> {
     this.apiLoading.set(true);
     try {
-      this.apiResult.set(await this.protectedApi.callProfile());
+      this.apiResult.set(await this.protectedApi.callUserInfo());
     } finally {
       this.apiLoading.set(false);
     }
   }
 
-  protected async testAdminEndpoint(): Promise<void> {
+  protected async testOpenIdConfigEndpoint(): Promise<void> {
     this.apiLoading.set(true);
     try {
-      this.apiResult.set(await this.protectedApi.callAdminAudit());
+      this.apiResult.set(await this.protectedApi.callOpenIdConfig());
     } finally {
       this.apiLoading.set(false);
     }

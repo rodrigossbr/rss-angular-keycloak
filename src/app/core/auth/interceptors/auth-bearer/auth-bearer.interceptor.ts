@@ -4,7 +4,8 @@ import { environment } from '@env/environment';
 import { AuthService } from '../../services/auth/auth.service';
 
 export const authBearerInterceptor: HttpInterceptorFn = (req, next) => {
-  if (!req.url.startsWith(environment.apiBaseUrl)) {
+  const userInfoUrl = `${environment.keycloak.url}/realms/${environment.keycloak.realm}/protocol/openid-connect/userinfo`;
+  if (req.url !== userInfoUrl) {
     return next(req);
   }
 

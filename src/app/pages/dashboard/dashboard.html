@@ -133,11 +133,11 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>http</mat-icon>
-            Simulador de Bearer Interceptor
+            Endpoints OIDC Reais (Bearer Interceptor)
           </h2>
           <p class="rss-card-subtitle">
-            Dispara requisições reais via <code>HttpClient</code> com
-            <code>Authorization: Bearer</code>
+            Requisições HTTP reais para o Keycloak com <code>Authorization: Bearer</code> via
+            <code>HttpClient</code>
           </p>
         </div>
       </div>
@@ -147,27 +147,27 @@
           type="button"
           class="rss-btn rss-btn-secondary"
           [disabled]="apiLoading()"
-          (click)="testProfileEndpoint()"
+          (click)="testUserInfoEndpoint()"
         >
           <mat-icon>person_search</mat-icon>
-          <span>GET /api/profile</span>
+          <span>GET /userinfo (Bearer)</span>
         </button>
 
         <button
           type="button"
           class="rss-btn rss-btn-secondary"
           [disabled]="apiLoading()"
-          (click)="testAdminEndpoint()"
+          (click)="testOpenIdConfigEndpoint()"
         >
-          <mat-icon>policy</mat-icon>
-          <span>GET /api/admin/audit</span>
+          <mat-icon>public</mat-icon>
+          <span>GET /.well-known/openid-configuration</span>
         </button>
       </div>
 
       @if (apiResult(); as result) {
         <div class="api-result">
           <div class="api-result-meta">
-            <code>{{ result.endpoint }}</code>
+            <code class="mono-sm">{{ result.endpoint }}</code>
             <span
               class="rss-badge"
               [class.rss-badge-success]="result.ok"
@@ -176,17 +176,18 @@
               HTTP {{ result.status }}
             </span>
           </div>
-          @if (result.authorizationHeader) {
+          @if (result.bearerAttached) {
             <p class="bearer-preview">
-              Header injetado: <code>{{ result.authorizationHeader.slice(0, 44) }}...</code>
+              Header injetado pelo <code>authBearerInterceptor</code>:
+              <code>Authorization: Bearer &lt;jwt&gt;</code>
             </p>
           }
           <pre class="rss-code-block">{{ result.payload | json }}</pre>
         </div>
       } @else {
         <p class="empty-hint">
-          Clique em um dos endpoints acima para ver o <code>authBearerInterceptor</code> anexando o
-          JWT automaticamente e validando a role <code>admin</code>.
+          Clique em um dos endpoints acima para consultar diretamente o servidor
+          <strong>Keycloak 26</strong> com o JWT anexado pelo <code>authBearerInterceptor</code>.
         </p>
       }
     </section>

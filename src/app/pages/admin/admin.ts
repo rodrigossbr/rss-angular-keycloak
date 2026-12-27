@@ -38,7 +38,7 @@ export class Admin {
     },
     {
       label: 'HTTP Bearer Interceptor',
-      detail: 'Anexa Authorization: Bearer <token> automaticamente em chamadas /api/*.',
+      detail: 'Anexa Authorization: Bearer <token> automaticamente no endpoint OIDC /userinfo.',
       status: 'Ativo',
     },
     {

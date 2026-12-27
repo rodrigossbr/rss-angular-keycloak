@@ -21,7 +21,7 @@
 - **100% Keycloak 26 Real (`Authorization Code Flow + PKCE S256`):** Tanto o ambiente local (Docker Compose) quanto a demo no GitHub Pages autenticam diretamente na tela oficial de login de um servidor **Keycloak 26** real (hospedado no **Google Cloud Run Always Free Tier** com imagem pré-compilada).
 - **Silent SSO & Auto-Refresh:** Checagem silenciosa de sessão via `public/silent-check-sso.html` (compatível com subpath via `document.baseURI`) e `withAutoRefreshToken()`.
 - **RBAC Ponta a Ponta:** `authGuard`, `redirectGuard`, `roleGuard` (redirecionando perfis sem permissão para `/forbidden` HTTP 403) e diretiva estrutural reativa `*appHasRole`.
-- **HTTP Bearer Interceptor + Simulador de API:** `authBearerInterceptor` injeta o JWT real do Keycloak (`Authorization: Bearer <token>`) em requisições `/api/*`, testável ao vivo em `GET /api/profile` (200) e `GET /api/admin/audit` (200 para `admin` / 403 para `user`).
+- **HTTP Bearer Interceptor + Endpoints OIDC Reais do Keycloak:** `authBearerInterceptor` injeta o JWT real do Keycloak (`Authorization: Bearer <token>`) em `GET /protocol/openid-connect/userinfo`, além da consulta real ao OIDC Discovery (`/.well-known/openid-configuration`).
 - **Inspetor de JWT & Sessão:** Visualização colorida dos segmentos Base64URL, claims decodificados do Keycloak, contagem regressiva de expiração e botão de Force Refresh.
 - **Estado Reativo com [`@rssbr/state-store`](https://www.npmjs.com/package/@rssbr/state-store):** Tanto `AuthService` quanto `ThemeService` (Escuro/Claro) persistem em `localStorage` com **sincronização entre abas** (`syncTabs: true`).
 

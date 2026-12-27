@@ -7,6 +7,7 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { authBearerInterceptor, AuthService } from '@core/auth';
 import { environment } from '@env/environment';
 import {
   AutoRefreshTokenService,
@@ -14,7 +15,6 @@ import {
   UserActivityService,
   withAutoRefreshToken,
 } from 'keycloak-angular';
-import { authBearerInterceptor, AuthService, mockApiInterceptor } from '@core/auth';
 import { routes } from './app.routes';
 
 const silentCheckSsoUri =
@@ -40,7 +40,7 @@ export const appConfig: ApplicationConfig = {
       features: [withAutoRefreshToken()],
     }),
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withInterceptors([authBearerInterceptor, mockApiInterceptor])),
+    provideHttpClient(withInterceptors([authBearerInterceptor])),
     provideRouter(routes),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideAppInitializer(() => {
