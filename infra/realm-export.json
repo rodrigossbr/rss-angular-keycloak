@@ -48,9 +48,9 @@
       "username": "admin",
       "enabled": true,
       "emailVerified": true,
-      "email": "admin@rssdev.com.br",
-      "firstName": "rodrigo",
-      "lastName": "da silva santos",
+      "email": "carlos.admin@rssdev.example.com",
+      "firstName": "carlos eduardo",
+      "lastName": "da silva",
       "realmRoles": ["admin", "user"],
       "credentials": [
         {
@@ -64,8 +64,8 @@
       "username": "user",
       "enabled": true,
       "emailVerified": true,
-      "email": "maria@rssdev.com.br",
-      "firstName": "maria",
+      "email": "maria.souza@rssdev.example.com",
+      "firstName": "maria fernanda",
       "lastName": "de souza",
       "realmRoles": ["user"],
       "credentials": [

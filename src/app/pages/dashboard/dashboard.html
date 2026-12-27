@@ -40,9 +40,7 @@
             <mat-icon>badge</mat-icon>
             Identidade Autenticada
           </h2>
-          <p class="rss-card-subtitle">
-            Extraída diretamente do ID/Access Token (sem chamadas extras)
-          </p>
+          <p class="rss-card-subtitle">Extraída diretamente dos claims do JWT do Keycloak</p>
         </div>
         <span class="rss-badge rss-badge-success">Autenticado</span>
       </div>
@@ -55,17 +53,17 @@
         <div class="identity-item">
           <dt>Username</dt>
           <dd>
-            <code>{{ auth.state().username }}</code>
+            <code>{{ auth.state().username || '—' }}</code>
           </dd>
         </div>
         <div class="identity-item">
           <dt>E-mail</dt>
-          <dd>{{ auth.state().email }}</dd>
+          <dd>{{ auth.state().email || '—' }}</dd>
         </div>
         <div class="identity-item">
           <dt>Subject (sub)</dt>
           <dd>
-            <code class="mono-sm">{{ auth.state().id }}</code>
+            <code class="mono-sm">{{ auth.state().id || '—' }}</code>
           </dd>
         </div>
         <div class="identity-item">
@@ -79,6 +77,8 @@
               >
                 {{ role }}
               </span>
+            } @empty {
+              <span class="empty-role">—</span>
             }
           </dd>
         </div>
@@ -145,7 +145,7 @@
       <div class="api-actions">
         <button
           type="button"
-          class="rss-btn rss-btn-secondary"
+          class="rss-btn rss-btn-secondary api-btn"
           [disabled]="apiLoading()"
           (click)="testUserInfoEndpoint()"
         >
@@ -155,19 +155,19 @@
 
         <button
           type="button"
-          class="rss-btn rss-btn-secondary"
+          class="rss-btn rss-btn-secondary api-btn"
           [disabled]="apiLoading()"
           (click)="testOpenIdConfigEndpoint()"
         >
           <mat-icon>public</mat-icon>
-          <span>GET /.well-known/openid-configuration</span>
+          <span>GET /openid-configuration</span>
         </button>
       </div>
 
       @if (apiResult(); as result) {
         <div class="api-result">
           <div class="api-result-meta">
-            <code class="mono-sm">{{ result.endpoint }}</code>
+            <code class="mono-sm endpoint-url">{{ result.endpoint }}</code>
             <span
               class="rss-badge"
               [class.rss-badge-success]="result.ok"
@@ -182,7 +182,7 @@
               <code>Authorization: Bearer &lt;jwt&gt;</code>
             </p>
           }
-          <pre class="rss-code-block">{{ result.payload | json }}</pre>
+          <pre class="rss-code-block state-code">{{ result.payload | json }}</pre>
         </div>
       } @else {
         <p class="empty-hint">
@@ -206,7 +206,7 @@
         <span class="rss-badge rss-badge-info">Signals</span>
       </div>
 
-      <pre class="rss-code-block">{{ auth.state() | json }}</pre>
+      <pre class="rss-code-block state-code">{{ auth.state() | json }}</pre>
     </section>
   </div>
 </app-shell>

@@ -92,6 +92,7 @@ describe('Dashboard', () => {
     expect(el.textContent).toContain('Perfil sem role');
 
     keycloak.tokenParsed = { preferred_username: 'no-exp', realm_access: { roles: ['user'] } };
+    keycloak.idTokenParsed = undefined;
     auth.syncUser();
     fixture.detectChanges();
     expect(el.textContent).toContain('00:00');

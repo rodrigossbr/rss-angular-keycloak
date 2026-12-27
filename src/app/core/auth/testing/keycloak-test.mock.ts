@@ -6,6 +6,7 @@ export interface MockKeycloakInstance {
   authenticated: boolean;
   token: string | undefined;
   tokenParsed: KeycloakTokenClaims | undefined;
+  idTokenParsed: KeycloakTokenClaims | undefined;
   login: ReturnType<typeof vi.fn>;
   logout: ReturnType<typeof vi.fn>;
   updateToken: ReturnType<typeof vi.fn>;
@@ -18,6 +19,7 @@ export function createMockKeycloak(): MockKeycloakInstance {
     authenticated: false,
     token: undefined,
     tokenParsed: undefined,
+    idTokenParsed: undefined,
     login: vi.fn().mockResolvedValue(undefined),
     logout: vi.fn().mockResolvedValue(undefined),
     updateToken: vi.fn().mockResolvedValue(true),
@@ -35,23 +37,35 @@ export function createMockKeycloak(): MockKeycloakInstance {
               family_name: 'da silva santos',
               iat: now,
               exp: now + 300,
-              realm_access: { roles: ['admin', 'user'] },
+              realm_access: {
+                roles: [
+                  'default-roles-rssrealm',
+                  'offline_access',
+                  'uma_authorization',
+                  'admin',
+                  'user',
+                ],
+              },
             }
           : {
               sub: '9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d',
               preferred_username: 'user',
-              email: 'maria@rssdev.com.br',
-              given_name: 'maria',
+              email: 'maria.souza@rssdev.example.com',
+              given_name: 'maria fernanda',
               family_name: 'de souza',
               iat: now,
               exp: now + 300,
-              realm_access: { roles: ['user'] },
+              realm_access: {
+                roles: ['default-roles-rssrealm', 'offline_access', 'uma_authorization', 'user'],
+              },
             };
+      mock.idTokenParsed = mock.tokenParsed;
     },
     clearAuth(): void {
       mock.authenticated = false;
       mock.token = undefined;
       mock.tokenParsed = undefined;
+      mock.idTokenParsed = undefined;
     },
   };
 

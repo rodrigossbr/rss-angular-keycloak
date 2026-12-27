@@ -115,6 +115,17 @@ a:hover {
   text-decoration: underline;
 }
 
+:not(pre) > code {
+  font-family: var(--rss-font-mono);
+  font-size: 0.84em;
+  font-weight: 500;
+  padding: 0.1rem 0.42rem;
+  border-radius: 5px;
+  background: var(--rss-info-bg);
+  color: var(--rss-info);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
 /* Shared RSS UI primitives to keep component stylesheets lean & under budget */
 .rss-card {
   background: var(--rss-surface);
@@ -122,6 +133,8 @@ a:hover {
   border-radius: var(--rss-radius-md);
   box-shadow: var(--rss-shadow-sm);
   padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .rss-card-header {
@@ -142,9 +155,18 @@ a:hover {
   gap: 0.5rem;
 }
 
+.rss-card-title mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--rss-info);
+  flex-shrink: 0;
+}
+
 .rss-card-subtitle {
-  margin: 0.25rem 0 0;
-  font-size: 0.85rem;
+  margin: 0.3rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
   color: var(--rss-text-muted);
 }
 
@@ -159,6 +181,7 @@ a:hover {
   letter-spacing: 0.02em;
   border: 1px solid transparent;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .rss-badge-info {
@@ -198,6 +221,13 @@ a:hover {
     border-color 0.15s ease,
     opacity 0.15s ease;
   text-decoration: none;
+}
+
+.rss-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .rss-btn:hover:not(:disabled) {

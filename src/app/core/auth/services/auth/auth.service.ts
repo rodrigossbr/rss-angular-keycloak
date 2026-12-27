@@ -1,8 +1,11 @@
 import { DOCUMENT } from '@angular/common';
-import { computed, inject, Injectable, Signal } from '@angular/core';
+import { computed, effect, inject, Injectable, Signal } from '@angular/core';
 import { StateStoreService } from '@rssbr/state-store';
+import { KEYCLOAK_EVENT_SIGNAL, KeycloakEventType } from 'keycloak-angular';
 import Keycloak from 'keycloak-js';
 import { KeycloakTokenClaims, UserState } from '../../models/user.state';
+
+const INTERNAL_REALM_ROLES = new Set(['offline_access', 'uma_authorization']);
 
 @Injectable({
   providedIn: 'root',
@@ -10,6 +13,7 @@ import { KeycloakTokenClaims, UserState } from '../../models/user.state';
 export class AuthService extends StateStoreService<UserState> {
   private readonly keycloak = inject(Keycloak);
   private readonly document = inject(DOCUMENT);
+  private readonly keycloakEvent = inject(KEYCLOAK_EVENT_SIGNAL, { optional: true });
 
   public readonly isAuthenticatedSignal = this.select((state) => state.isAuthenticated);
   public readonly roles = this.select((state) => state.roles);
@@ -25,6 +29,25 @@ export class AuthService extends StateStoreService<UserState> {
       ttlMs: null,
       syncTabs: true,
     });
+
+    if (this.keycloakEvent) {
+      effect(() => {
+        const event = this.keycloakEvent?.();
+        if (!event) {
+          return;
+        }
+
+        if (
+          event.type === KeycloakEventType.Ready ||
+          event.type === KeycloakEventType.AuthSuccess ||
+          event.type === KeycloakEventType.AuthRefreshSuccess
+        ) {
+          this.syncUser();
+        } else if (event.type === KeycloakEventType.AuthLogout) {
+          this.clearStore();
+        }
+      });
+    }
   }
 
   public override initialState(): UserState {
@@ -35,6 +58,9 @@ export class AuthService extends StateStoreService<UserState> {
   }
 
   public isAuthenticated(): boolean {
+    if (this.keycloak.authenticated && !this.getState().isAuthenticated) {
+      this.syncUser();
+    }
     return this.keycloak.authenticated;
   }
 
@@ -59,7 +85,17 @@ export class AuthService extends StateStoreService<UserState> {
   }
 
   public getTokenClaims(): KeycloakTokenClaims | null {
-    return this.keycloak.tokenParsed ?? null;
+    const accessClaims = this.keycloak.tokenParsed as KeycloakTokenClaims | undefined;
+    const idClaims = this.keycloak.idTokenParsed as KeycloakTokenClaims | undefined;
+
+    if (!accessClaims && !idClaims) {
+      return null;
+    }
+
+    return {
+      ...idClaims,
+      ...accessClaims,
+    };
   }
 
   public syncUser(): void {
@@ -69,7 +105,7 @@ export class AuthService extends StateStoreService<UserState> {
     }
 
     const claims = this.getTokenClaims();
-    const realmRoles = claims?.realm_access?.roles ?? [];
+    const realmRoles = this.filterAppRoles(claims?.realm_access?.roles ?? []);
 
     this.updateState({
       id: claims?.sub,
@@ -77,7 +113,7 @@ export class AuthService extends StateStoreService<UserState> {
       email: claims?.email,
       firstName: claims?.given_name,
       lastName: claims?.family_name,
-      roles: [...realmRoles],
+      roles: realmRoles,
       isAuthenticated: true,
       tokenIssuedAt: claims?.iat,
       tokenExpiresAt: claims?.exp,
@@ -106,6 +142,12 @@ export class AuthService extends StateStoreService<UserState> {
       this.syncUser();
     }
     return refreshed;
+  }
+
+  private filterAppRoles(roles: readonly string[]): string[] {
+    return roles.filter(
+      (role) => !INTERNAL_REALM_ROLES.has(role) && !role.startsWith('default-roles-'),
+    );
   }
 
   private resolveAppUrl(path: string): string {
