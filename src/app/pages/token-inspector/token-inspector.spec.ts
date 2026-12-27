@@ -1,18 +1,23 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
-import { AUTH_PROVIDER, AuthService, MockOidcAuthAdapter } from '@core/auth';
+import { AuthService } from '@core/auth';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '@core/auth/testing/keycloak-test.mock';
 import { TokenInspector } from './token-inspector';
 
 describe('TokenInspector', () => {
+  let keycloak: MockKeycloakInstance;
+
   beforeEach(async () => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     await TestBed.configureTestingModule({
       imports: [TokenInspector],
-      providers: [
-        provideRouter([]),
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
-      ],
+      providers: [provideRouter([]), provideMockKeycloak(keycloak)],
     }).compileComponents();
   });
 
@@ -31,7 +36,8 @@ describe('TokenInspector', () => {
     });
 
     const auth = TestBed.inject(AuthService);
-    await auth.login('admin');
+    keycloak.authenticateAs('admin');
+    auth.syncUser();
 
     const fixture = TestBed.createComponent(TokenInspector);
     fixture.detectChanges();
@@ -56,6 +62,6 @@ describe('TokenInspector', () => {
 
     await component.copyToken();
     await component.refreshToken();
-    expect(auth.getAccessToken()).toBeTruthy();
+    expect(keycloak.updateToken).toHaveBeenCalledWith(-1);
   });
 });

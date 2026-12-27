@@ -2,23 +2,25 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
+import { authBearerInterceptor, AuthService, mockApiInterceptor } from '@core/auth';
 import {
-  AUTH_PROVIDER,
-  authBearerInterceptor,
-  AuthService,
-  mockApiInterceptor,
-  MockOidcAuthAdapter,
-} from '@core/auth';
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '@core/auth/testing/keycloak-test.mock';
 import { Dashboard } from './dashboard';
 
 describe('Dashboard', () => {
+  let keycloak: MockKeycloakInstance;
+
   beforeEach(async () => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     await TestBed.configureTestingModule({
       imports: [Dashboard],
       providers: [
         provideRouter([]),
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
+        provideMockKeycloak(keycloak),
         provideHttpClient(withInterceptors([authBearerInterceptor, mockApiInterceptor])),
       ],
     }).compileComponents();
@@ -33,7 +35,8 @@ describe('Dashboard', () => {
   it('should render identity, countdown, RBAC card, token refresh, and protected API calls', async () => {
     vi.useFakeTimers();
     const auth = TestBed.inject(AuthService);
-    await auth.login('admin');
+    keycloak.authenticateAs('admin');
+    auth.syncUser();
 
     const fixture = TestBed.createComponent(Dashboard);
     fixture.detectChanges();

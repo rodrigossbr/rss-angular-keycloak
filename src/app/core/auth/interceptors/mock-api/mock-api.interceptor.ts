@@ -51,7 +51,6 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
           username: state.username,
           email: state.email,
           roles: state.roles,
-          authMode: state.authMode,
         },
       }),
     );

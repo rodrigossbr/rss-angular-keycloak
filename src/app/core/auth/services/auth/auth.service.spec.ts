@@ -1,15 +1,16 @@
 import { TestBed } from '@angular/core/testing';
-import { AUTH_PROVIDER } from '../../models/auth-provider.model';
-import { MockOidcAuthAdapter } from '../../adapters/mock-oidc-auth/mock-oidc-auth.adapter';
+import { createMockKeycloak, MockKeycloakInstance, provideMockKeycloak } from '../../testing/keycloak-test.mock';
 import { AuthService } from './auth.service';
 
 describe('AuthService', () => {
   let service: AuthService;
+  let keycloak: MockKeycloakInstance;
 
   beforeEach(() => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     TestBed.configureTestingModule({
-      providers: [{ provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter }],
+      providers: [provideMockKeycloak(keycloak)],
     });
     service = TestBed.inject(AuthService);
   });
@@ -18,18 +19,24 @@ describe('AuthService', () => {
     localStorage.clear();
   });
 
-  it('should manage OIDC session state, roles, refresh, and logout via @rssbr/state-store', async () => {
-    expect(service.authMode).toBe('demo');
-    expect(service.isDemoMode).toBe(true);
+  it('should sync Keycloak session, roles, refresh token, login, and logout via @rssbr/state-store', async () => {
     expect(service.isAuthenticated()).toBe(false);
     expect(service.fullName()).toBe('Usuário');
     expect(service.hasAnyRole([])).toBe(true);
+    expect(service.getAccessToken()).toBeNull();
+    expect(service.getTokenClaims()).toBeNull();
 
     service.syncUser();
     expect(service.isAuthenticatedSignal()).toBe(false);
     expect(await service.refreshSession()).toBe(false);
 
-    await service.login('admin');
+    await service.login('/admin');
+    const loginCall = keycloak.login.mock.calls[0]?.[0] as { redirectUri?: string } | undefined;
+    expect(loginCall?.redirectUri).toContain('/admin');
+
+    keycloak.authenticateAs('admin');
+    service.syncUser();
+
     expect(service.isAuthenticated()).toBe(true);
     expect(service.isAuthenticatedSignal()).toBe(true);
     expect(service.hasRole('admin')).toBe(true);
@@ -39,10 +46,12 @@ describe('AuthService', () => {
     expect(service.getAccessToken()).toBeTruthy();
     expect(service.getTokenClaims()?.preferred_username).toBe('admin');
 
-    expect(await service.refreshSession()).toBe(true);
+    expect(await service.refreshSession(30)).toBe(true);
+    expect(keycloak.updateToken).toHaveBeenCalledWith(30);
 
     await service.logout();
-    expect(service.isAuthenticated()).toBe(false);
+    const logoutCall = keycloak.logout.mock.calls[0]?.[0] as { redirectUri?: string } | undefined;
+    expect(logoutCall?.redirectUri).toContain('/login');
     expect(service.roles()).toEqual([]);
   });
 });

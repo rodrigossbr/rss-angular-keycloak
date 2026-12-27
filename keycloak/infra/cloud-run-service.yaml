@@ -1,0 +1,65 @@
+# Manifesto de deploy do Keycloak 26 no Google Cloud Run (Always Free Tier - us-central1)
+#
+# Pré-requisitos (projeto GCP: rss-angular-keycloak):
+#   1. Ative as APIs: Cloud Run, Artifact Registry, Cloud Build e Secret Manager
+#   2. Crie o repositório Docker:
+#        gcloud artifacts repositories create rss-apps --repository-format=docker --location=us-central1
+#   3. Crie o secret da senha do Console Admin do Keycloak:
+#        - rss-angular-keycloak-admin-password
+#      Conceda roles/secretmanager.secretAccessor à Compute Engine default service account.
+#   4. Faça build/deploy manual (ou via tag Git v*.*.* no GitHub Actions):
+#        gcloud builds submit ./keycloak \
+#          --tag us-central1-docker.pkg.dev/rss-angular-keycloak/rss-apps/rss-angular-keycloak-iam:1.0.0
+#        gcloud run services replace keycloak/infra/cloud-run-service.yaml --region=us-central1
+#        gcloud run services add-iam-policy-binding rss-angular-keycloak-iam \
+#          --region=us-central1 --member="allUsers" --role="roles/run.invoker"
+
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: rss-angular-keycloak-iam
+  labels:
+    cloud.googleapis.com/location: us-central1
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: '0'
+        autoscaling.knative.dev/maxScale: '1'
+        run.googleapis.com/cpu-throttling: 'true'
+        run.googleapis.com/startup-cpu-boost: 'true'
+    spec:
+      containerConcurrency: 40
+      timeoutSeconds: 120
+      containers:
+        - name: keycloak
+          image: us-central1-docker.pkg.dev/rss-angular-keycloak/rss-apps/rss-angular-keycloak-iam:1.0.0
+          ports:
+            - name: http1
+              containerPort: 8080
+          env:
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
+              value: admin
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: rss-angular-keycloak-admin-password
+                  key: latest
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
+            - name: KC_HTTP_ENABLED
+              value: 'true'
+            - name: KC_HOSTNAME_STRICT
+              value: 'false'
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /realms/RssRealm/.well-known/openid-configuration
+              port: 8080
+            initialDelaySeconds: 8
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 24

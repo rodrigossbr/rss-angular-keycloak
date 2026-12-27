@@ -1,17 +1,22 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { AUTH_PROVIDER, AuthService, MockOidcAuthAdapter } from '@core/auth';
+import { AuthService } from '@core/auth';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '@core/auth/testing/keycloak-test.mock';
 import { Admin } from './admin';
 
 describe('Admin', () => {
+  let keycloak: MockKeycloakInstance;
+
   beforeEach(async () => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     await TestBed.configureTestingModule({
       imports: [Admin],
-      providers: [
-        provideRouter([]),
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
-      ],
+      providers: [provideRouter([]), provideMockKeycloak(keycloak)],
     }).compileComponents();
   });
 
@@ -19,9 +24,10 @@ describe('Admin', () => {
     localStorage.clear();
   });
 
-  it('should render admin console and security policy checklist', async () => {
+  it('should render admin console and security policy checklist', () => {
     const auth = TestBed.inject(AuthService);
-    await auth.login('admin');
+    keycloak.authenticateAs('admin');
+    auth.syncUser();
 
     const fixture = TestBed.createComponent(Admin);
     fixture.detectChanges();

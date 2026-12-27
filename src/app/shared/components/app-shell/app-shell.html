@@ -29,13 +29,9 @@
     </div>
 
     <div class="header-right">
-      <span
-        class="rss-badge"
-        [class.rss-badge-warning]="auth.isDemoMode"
-        [class.rss-badge-success]="!auth.isDemoMode"
-      >
-        <mat-icon class="badge-icon">{{ auth.isDemoMode ? 'science' : 'verified_user' }}</mat-icon>
-        {{ auth.isDemoMode ? 'Demo OIDC' : 'Keycloak OIDC' }}
+      <span class="rss-badge rss-badge-success">
+        <mat-icon class="badge-icon">verified_user</mat-icon>
+        Keycloak • {{ realmName }}
       </span>
 
       <button
@@ -72,20 +68,9 @@
           </div>
         </div>
 
-        @if (auth.isDemoMode) {
-          <button type="button" mat-menu-item (click)="switchDemoPersona('admin')">
-            <mat-icon>shield</mat-icon>
-            <span>Trocar para Admin (Demo)</span>
-          </button>
-          <button type="button" mat-menu-item (click)="switchDemoPersona('user')">
-            <mat-icon>person</mat-icon>
-            <span>Trocar para Usuário (Demo)</span>
-          </button>
-        }
-
         <button type="button" mat-menu-item (click)="logout()">
           <mat-icon>logout</mat-icon>
-          <span>Sair da Sessão</span>
+          <span>Sair / Trocar Conta (Keycloak)</span>
         </button>
       </mat-menu>
     </div>

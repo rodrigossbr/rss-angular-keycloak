@@ -2,9 +2,8 @@ import { HttpClient, HttpErrorResponse, provideHttpClient, withInterceptors } fr
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { AUTH_PROVIDER } from '../../models/auth-provider.model';
-import { MockOidcAuthAdapter } from '../../adapters/mock-oidc-auth/mock-oidc-auth.adapter';
 import { AuthService } from '../../services/auth/auth.service';
+import { createMockKeycloak, MockKeycloakInstance, provideMockKeycloak } from '../../testing/keycloak-test.mock';
 import { authBearerInterceptor } from '../auth-bearer/auth-bearer.interceptor';
 import { mockApiInterceptor } from './mock-api.interceptor';
 
@@ -12,12 +11,14 @@ describe('mockApiInterceptor', () => {
   let http: HttpClient;
   let httpTesting: HttpTestingController;
   let authService: AuthService;
+  let keycloak: MockKeycloakInstance;
 
   beforeEach(() => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     TestBed.configureTestingModule({
       providers: [
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
+        provideMockKeycloak(keycloak),
         provideHttpClient(withInterceptors([authBearerInterceptor, mockApiInterceptor])),
         provideHttpClientTesting(),
       ],
@@ -41,7 +42,8 @@ describe('mockApiInterceptor', () => {
       status: 401,
     });
 
-    await authService.login('user');
+    keycloak.authenticateAs('user');
+    authService.syncUser();
     const profile = await firstValueFrom(http.get<{ username: string }>('/api/profile'));
     expect(profile.username).toBe('user');
 
@@ -55,7 +57,8 @@ describe('mockApiInterceptor', () => {
     httpTesting.expectOne('/api/unknown').flush({ ok: true });
     await unknownApi;
 
-    await authService.login('admin');
+    keycloak.authenticateAs('admin');
+    authService.syncUser();
     const audit = await firstValueFrom(http.get<{ status: string }>('/api/admin/audit'));
     expect(audit.status).toBe('granted');
   });

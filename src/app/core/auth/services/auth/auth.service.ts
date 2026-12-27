@@ -1,18 +1,15 @@
+import { DOCUMENT } from '@angular/common';
 import { computed, inject, Injectable, Signal } from '@angular/core';
 import { StateStoreService } from '@rssbr/state-store';
-import {
-  AUTH_PROVIDER,
-  AuthMode,
-  DemoPersonaId,
-  KeycloakTokenClaims,
-} from '../../models/auth-provider.model';
-import { UserState } from '../../models/user.state';
+import Keycloak from 'keycloak-js';
+import { KeycloakTokenClaims, UserState } from '../../models/user.state';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService extends StateStoreService<UserState> {
-  private readonly provider = inject(AUTH_PROVIDER);
+  private readonly keycloak = inject(Keycloak);
+  private readonly document = inject(DOCUMENT);
 
   public readonly isAuthenticatedSignal = this.select((state) => state.isAuthenticated);
   public readonly roles = this.select((state) => state.roles);
@@ -30,24 +27,15 @@ export class AuthService extends StateStoreService<UserState> {
     });
   }
 
-  public get authMode(): AuthMode {
-    return this.provider.mode;
-  }
-
-  public get isDemoMode(): boolean {
-    return this.provider.mode === 'demo';
-  }
-
   public override initialState(): UserState {
     return {
       roles: [],
       isAuthenticated: false,
-      authMode: this.provider.mode,
     };
   }
 
   public isAuthenticated(): boolean {
-    return this.provider.isAuthenticated();
+    return this.keycloak.authenticated;
   }
 
   public hasRole(role: string): boolean {
@@ -67,20 +55,20 @@ export class AuthService extends StateStoreService<UserState> {
   }
 
   public getAccessToken(): string | null {
-    return this.provider.getToken();
+    return this.keycloak.token ?? null;
   }
 
   public getTokenClaims(): KeycloakTokenClaims | null {
-    return this.provider.getTokenClaims();
+    return this.keycloak.tokenParsed ?? null;
   }
 
   public syncUser(): void {
-    if (!this.provider.isAuthenticated()) {
+    if (!this.keycloak.authenticated) {
       this.updateState(this.initialState());
       return;
     }
 
-    const claims = this.provider.getTokenClaims();
+    const claims = this.getTokenClaims();
     const realmRoles = claims?.realm_access?.roles ?? [];
 
     this.updateState({
@@ -91,27 +79,37 @@ export class AuthService extends StateStoreService<UserState> {
       lastName: claims?.family_name,
       roles: [...realmRoles],
       isAuthenticated: true,
-      authMode: this.provider.mode,
       tokenIssuedAt: claims?.iat,
       tokenExpiresAt: claims?.exp,
     });
   }
 
-  public async login(personaId?: DemoPersonaId): Promise<void> {
-    await this.provider.login(personaId);
-    this.syncUser();
+  public async login(returnPath = '/dashboard'): Promise<void> {
+    await this.keycloak.login({
+      redirectUri: this.resolveAppUrl(returnPath),
+    });
   }
 
   public async logout(): Promise<void> {
-    await this.provider.logout();
     this.clearStore();
+    await this.keycloak.logout({
+      redirectUri: this.resolveAppUrl('/login'),
+    });
   }
 
   public async refreshSession(minValiditySeconds = -1): Promise<boolean> {
-    const refreshed = await this.provider.refreshToken(minValiditySeconds);
+    if (!this.keycloak.authenticated) {
+      return false;
+    }
+    const refreshed = await this.keycloak.updateToken(minValiditySeconds);
     if (refreshed) {
       this.syncUser();
     }
     return refreshed;
+  }
+
+  private resolveAppUrl(path: string): string {
+    const normalized = path.replace(/^\/+/, '');
+    return new URL(normalized, this.document.baseURI).toString();
   }
 }

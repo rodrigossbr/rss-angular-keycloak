@@ -1,32 +1,33 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
-import { vi } from 'vitest';
-import { AUTH_PROVIDER, AuthService, MockOidcAuthAdapter } from '@core/auth';
+import { provideRouter } from '@angular/router';
+import { AuthService } from '@core/auth';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '@core/auth/testing/keycloak-test.mock';
 import { Forbidden } from './forbidden';
 
 describe('Forbidden', () => {
+  let keycloak: MockKeycloakInstance;
+
   beforeEach(async () => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     await TestBed.configureTestingModule({
       imports: [Forbidden],
-      providers: [
-        provideRouter([]),
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
-      ],
+      providers: [provideRouter([]), provideMockKeycloak(keycloak)],
     }).compileComponents();
   });
 
   afterEach(() => {
     localStorage.clear();
-    vi.restoreAllMocks();
   });
 
-  it('should display HTTP 403 roles info and allow switching to Admin in demo mode', async () => {
+  it('should display HTTP 403 roles info and allow switching account via Keycloak logout', async () => {
     const auth = TestBed.inject(AuthService);
-    const router = TestBed.inject(Router);
-    const navSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
-
-    await auth.login('user');
+    keycloak.authenticateAs('user');
+    auth.syncUser();
 
     const fixture = TestBed.createComponent(Forbidden);
     fixture.detectChanges();
@@ -39,7 +40,6 @@ describe('Forbidden', () => {
     switchBtn?.click();
     await fixture.whenStable();
 
-    expect(auth.hasRole('admin')).toBe(true);
-    expect(navSpy).toHaveBeenCalledWith(['/admin']);
+    expect(keycloak.logout).toHaveBeenCalledTimes(1);
   });
 });

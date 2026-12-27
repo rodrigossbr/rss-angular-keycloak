@@ -31,7 +31,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Angular demo for GitHub Pages (Demo OIDC)
+      - name: Inject KEYCLOAK_URL variable (when configured in Repository Variables)
+        if: ${{ vars.KEYCLOAK_URL != '' }}
+        env:
+          KEYCLOAK_URL: ${{ vars.KEYCLOAK_URL }}
+        run: |
+          node -e "
+            const fs = require('fs');
+            const file = 'src/environments/environment.gh-pages.ts';
+            const content = fs.readFileSync(file, 'utf8').replace(/url:\s*'[^']*'/, \"url: '\" + process.env.KEYCLOAK_URL + \"'\");
+            fs.writeFileSync(file, content, 'utf8');
+          "
+
+      - name: Build Angular app for GitHub Pages (Keycloak Cloud Run)
         run: npm run build:gh-pages
 
       - name: Configure SPA fallback (404.html) and .nojekyll

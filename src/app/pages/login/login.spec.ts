@@ -1,50 +1,47 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
-import { vi } from 'vitest';
-import { AUTH_PROVIDER, AuthService, MockOidcAuthAdapter } from '@core/auth';
+import { provideRouter } from '@angular/router';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '@core/auth/testing/keycloak-test.mock';
 import { Login } from './login';
 
 describe('Login', () => {
+  let keycloak: MockKeycloakInstance;
+
   beforeEach(async () => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     await TestBed.configureTestingModule({
       imports: [Login],
-      providers: [
-        provideRouter([]),
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
-      ],
+      providers: [provideRouter([]), provideMockKeycloak(keycloak)],
     }).compileComponents();
   });
 
   afterEach(() => {
     localStorage.clear();
-    vi.restoreAllMocks();
   });
 
-  it('should render demo personas, login and navigate to dashboard, and handle login failure', async () => {
-    const auth = TestBed.inject(AuthService);
-    const router = TestBed.inject(Router);
-    const navSpy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
-
+  it('should redirect to Keycloak login and display error banner on connection failure', async () => {
     const fixture = TestBed.createComponent(Login);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('RSS Angular Keycloak');
-    const personaButtons = el.querySelectorAll<HTMLButtonElement>('.persona-card');
-    expect(personaButtons).toHaveLength(2);
+    expect(el.textContent).toContain('RssRealm');
 
-    personaButtons[0].click();
+    const submitBtn = el.querySelector<HTMLButtonElement>('.login-submit');
+    submitBtn?.click();
     await fixture.whenStable();
-    expect(auth.isAuthenticated()).toBe(true);
-    expect(navSpy).toHaveBeenCalledWith('/dashboard');
+    expect(keycloak.login).toHaveBeenCalledTimes(1);
 
-    vi.spyOn(auth, 'login').mockRejectedValueOnce(new Error('Keycloak down'));
+    keycloak.login.mockRejectedValueOnce(new Error('Keycloak offline'));
     const component = fixture.componentInstance as unknown as {
       login: () => Promise<void>;
     };
     await component.login();
     fixture.detectChanges();
-    expect(el.textContent).toContain('Não foi possível conectar ao servidor Keycloak');
+    expect(el.textContent).toContain('Não foi possível redirecionar para o Keycloak');
   });
 });

@@ -30,12 +30,10 @@
         <mat-icon>arrow_back</mat-icon>
         <span>Voltar ao Dashboard</span>
       </a>
-      @if (auth.isDemoMode) {
-        <button type="button" class="rss-btn rss-btn-primary" (click)="switchToAdminDemo()">
-          <mat-icon>shield</mat-icon>
-          <span>Trocar para Admin (Demo)</span>
-        </button>
-      }
+      <button type="button" class="rss-btn rss-btn-primary" (click)="switchAccount()">
+        <mat-icon>switch_account</mat-icon>
+        <span>Trocar Conta no Keycloak</span>
+      </button>
     </div>
   </section>
 </app-shell>

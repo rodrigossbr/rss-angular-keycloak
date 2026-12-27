@@ -2,28 +2,26 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { AUTH_PROVIDER } from '../../models/auth-provider.model';
-import { MockOidcAuthAdapter } from '../../adapters/mock-oidc-auth/mock-oidc-auth.adapter';
-import { AuthService } from '../../services/auth/auth.service';
+import { createMockKeycloak, MockKeycloakInstance, provideMockKeycloak } from '../../testing/keycloak-test.mock';
 import { authBearerInterceptor } from './auth-bearer.interceptor';
 
 describe('authBearerInterceptor', () => {
   let http: HttpClient;
   let httpTesting: HttpTestingController;
-  let authService: AuthService;
+  let keycloak: MockKeycloakInstance;
 
   beforeEach(() => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     TestBed.configureTestingModule({
       providers: [
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
+        provideMockKeycloak(keycloak),
         provideHttpClient(withInterceptors([authBearerInterceptor])),
         provideHttpClientTesting(),
       ],
     });
     http = TestBed.inject(HttpClient);
     httpTesting = TestBed.inject(HttpTestingController);
-    authService = TestBed.inject(AuthService);
   });
 
   afterEach(() => {
@@ -44,7 +42,7 @@ describe('authBearerInterceptor', () => {
     unauthReq.flush({});
     await unauthPromise;
 
-    await authService.login('admin');
+    keycloak.authenticateAs('admin');
     const authPromise = firstValueFrom(http.get('/api/profile'));
     const authReq = httpTesting.expectOne('/api/profile');
     expect(authReq.request.headers.get('Authorization')).toMatch(/^Bearer /);

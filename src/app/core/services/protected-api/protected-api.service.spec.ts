@@ -1,23 +1,24 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { authBearerInterceptor, AuthService, mockApiInterceptor } from '@core/auth';
 import {
-  AUTH_PROVIDER,
-  authBearerInterceptor,
-  AuthService,
-  mockApiInterceptor,
-  MockOidcAuthAdapter,
-} from '@core/auth';
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '@core/auth/testing/keycloak-test.mock';
 import { ProtectedApiService } from './protected-api.service';
 
 describe('ProtectedApiService', () => {
   let api: ProtectedApiService;
   let auth: AuthService;
+  let keycloak: MockKeycloakInstance;
 
   beforeEach(() => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     TestBed.configureTestingModule({
       providers: [
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
+        provideMockKeycloak(keycloak),
         provideHttpClient(withInterceptors([authBearerInterceptor, mockApiInterceptor])),
       ],
     });
@@ -34,7 +35,8 @@ describe('ProtectedApiService', () => {
     expect(unauth.ok).toBe(false);
     expect(unauth.status).toBe(401);
 
-    await auth.login('user');
+    keycloak.authenticateAs('user');
+    auth.syncUser();
     const profile = await api.callProfile();
     expect(profile.ok).toBe(true);
     expect(profile.status).toBe(200);
@@ -44,7 +46,8 @@ describe('ProtectedApiService', () => {
     expect(forbidden.ok).toBe(false);
     expect(forbidden.status).toBe(403);
 
-    await auth.login('admin');
+    keycloak.authenticateAs('admin');
+    auth.syncUser();
     const allowed = await api.callAdminAudit();
     expect(allowed.ok).toBe(true);
     expect(allowed.status).toBe(200);

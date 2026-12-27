@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/rodrigossbr/rss-angular-keycloak/issues"
   },
-  "description": "Ecossistema de autenticação moderna com Angular 21 e Keycloak 26. Implementa OIDC (Authorization Code Flow + PKCE), Silent SSO, RBAC, Bearer Interceptor, Modo Demo para GitHub Pages e gerenciamento de estado reativo com @rssbr/state-store.",
+  "description": "Ecossistema de autenticação moderna com Angular 21 e Keycloak 26 (Docker local + Google Cloud Run). Implementa OIDC (Authorization Code Flow + PKCE S256), Silent SSO, RBAC, Bearer Interceptor e gerenciamento de estado reativo com @rssbr/state-store.",
   "keywords": [
     "angular-21",
     "keycloak-26",
@@ -33,7 +33,6 @@
     "ng": "ng",
     "prestart": "docker compose -f keycloak/docker-compose.yml down -v && docker compose -f keycloak/docker-compose.yml up -d --wait",
     "start": "ng serve --open",
-    "start:demo": "ng serve --configuration=gh-pages --open",
     "build": "ng build",
     "build:gh-pages": "ng build --configuration=gh-pages --base-href /rss-angular-keycloak/",
     "watch": "ng build --watch --configuration development",

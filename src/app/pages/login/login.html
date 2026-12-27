@@ -1,8 +1,8 @@
 <div class="login-page">
   <div class="login-topbar">
-    <span class="rss-badge" [class.rss-badge-warning]="auth.isDemoMode" [class.rss-badge-info]="!auth.isDemoMode">
-      <mat-icon class="mini-icon">{{ auth.isDemoMode ? 'science' : 'verified_user' }}</mat-icon>
-      {{ auth.isDemoMode ? 'GitHub Pages • Modo Demo OIDC' : 'Keycloak 26 • OIDC + PKCE' }}
+    <span class="rss-badge rss-badge-success">
+      <mat-icon class="mini-icon">verified_user</mat-icon>
+      Keycloak 26 &bull; {{ realmName }}
     </span>
     <button
       type="button"
@@ -19,16 +19,16 @@
       <img ngSrc="img/logo-keycloak.svg" width="76" height="76" priority alt="RSS Angular Keycloak" />
       <h1 class="rss-page-title">RSS Angular Keycloak</h1>
       <p class="login-subtitle">
-        Autenticação corporativa com Angular 21, OAuth2 / OIDC (PKCE S256), RBAC e estado reativo via
-        <code>&#64;rssbr/state-store</code>.
+        Autenticação corporativa real com Angular 21, <strong>Keycloak 26</strong> (OIDC + PKCE
+        S256), RBAC e estado reativo via <code>&#64;rssbr/state-store</code>.
       </p>
     </div>
 
     <div class="feature-pills">
-      <span class="rss-badge rss-badge-info">PKCE S256</span>
-      <span class="rss-badge rss-badge-success">RBAC Guards</span>
-      <span class="rss-badge rss-badge-info">Bearer Interceptor</span>
-      <span class="rss-badge rss-badge-success">Sync entre Abas</span>
+      <span class="rss-badge rss-badge-info">Keycloak 26 OIDC</span>
+      <span class="rss-badge rss-badge-success">PKCE S256</span>
+      <span class="rss-badge rss-badge-info">RBAC Guards</span>
+      <span class="rss-badge rss-badge-success">Bearer Interceptor</span>
     </div>
 
     @if (errorMessage(); as error) {
@@ -38,66 +38,42 @@
       </div>
     }
 
-    @if (auth.isDemoMode) {
-      <div class="demo-notice">
-        <mat-icon>info</mat-icon>
-        <p>
-          <strong>Ambiente de Demonstração Interativa:</strong> escolha uma persona abaixo para gerar
-          um JWT OIDC simulado, explorar o painel de claims, testar o Bearer Interceptor e validar o
-          bloqueio RBAC (403). Localmente, <code>npm start</code> sobe o Keycloak 26 real via Docker.
-        </p>
-      </div>
+    <div class="keycloak-actions">
+      <button
+        type="button"
+        class="rss-btn rss-btn-primary login-submit"
+        [disabled]="loading()"
+        (click)="login()"
+      >
+        <mat-icon>login</mat-icon>
+        <span>{{
+          loading() ? 'Redirecionando para o Keycloak...' : 'Entrar com Keycloak (OIDC)'
+        }}</span>
+      </button>
 
-      <div class="persona-grid">
-        @for (persona of demoPersonas; track persona.id) {
-          <button
-            type="button"
-            class="persona-card"
-            [disabled]="loading()"
-            (click)="login(persona.id)"
-          >
-            <div class="persona-head">
-              <span class="persona-name">
-                {{ persona.id === 'admin' ? 'Administrador' : 'Usuário Padrão' }}
-              </span>
-              <span
-                class="rss-badge"
-                [class.rss-badge-success]="persona.id === 'admin'"
-                [class.rss-badge-info]="persona.id !== 'admin'"
-              >
-                {{ persona.roles.join(', ') }}
-              </span>
-            </div>
-            <span class="persona-email">{{ persona.email }}</span>
-            <span class="persona-desc">{{ persona.subtitle }}</span>
-          </button>
-        }
-      </div>
-    } @else {
-      <div class="keycloak-actions">
-        <button
-          type="button"
-          class="rss-btn rss-btn-primary login-submit"
-          [disabled]="loading()"
-          (click)="login()"
-        >
-          <mat-icon>login</mat-icon>
-          <span>{{ loading() ? 'Redirecionando para o Keycloak...' : 'Entrar com Keycloak (OIDC)' }}</span>
-        </button>
-
-        <div class="credentials-box">
-          <strong>Credenciais do Realm Local (<code>RssRealm</code>)</strong>
-          <div class="cred-row">
-            <span>Admin: <code>admin</code> / <code>123456</code></span>
-            <span class="rss-badge rss-badge-success">admin, user</span>
-          </div>
-          <div class="cred-row">
-            <span>Usuário: <code>user</code> / <code>123456</code></span>
-            <span class="rss-badge rss-badge-info">user</span>
-          </div>
+      <div class="credentials-box">
+        <div class="cred-header">
+          <strong>Credenciais de Teste no Keycloak (<code>{{ realmName }}</code>)</strong>
+          <span class="cred-hint">Use na página de login do Keycloak</span>
+        </div>
+        <div class="cred-row">
+          <span>Admin: <code>admin</code> / <code>123456</code></span>
+          <span class="rss-badge rss-badge-success">admin, user</span>
+        </div>
+        <div class="cred-row">
+          <span>Usuário: <code>user</code> / <code>123456</code></span>
+          <span class="rss-badge rss-badge-info">user (testa 403)</span>
         </div>
       </div>
-    }
+
+      @if (isProduction) {
+        <p class="cloud-run-note">
+          <mat-icon class="mini-icon">cloud</mat-icon>
+          Servidor Keycloak hospedado no Google Cloud Run (Free Tier): o primeiro acesso após
+          inatividade pode levar alguns segundos para acordar o container.
+        </p>
+      }
+    </div>
 
     <div class="login-footer">
       <span>RSS Dev &bull; v{{ appVersion }}</span>

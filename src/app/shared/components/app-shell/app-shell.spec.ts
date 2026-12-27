@@ -1,35 +1,33 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
-import { vi } from 'vitest';
-import { AUTH_PROVIDER, AuthService, MockOidcAuthAdapter } from '@core/auth';
+import { provideRouter } from '@angular/router';
+import { AuthService } from '@core/auth';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '@core/auth/testing/keycloak-test.mock';
 import { AppShell } from './app-shell';
 
 describe('AppShell', () => {
+  let keycloak: MockKeycloakInstance;
+
   beforeEach(async () => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     await TestBed.configureTestingModule({
       imports: [AppShell],
-      providers: [
-        provideRouter([
-          { path: 'login', component: AppShell },
-          { path: 'dashboard', component: AppShell },
-        ]),
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
-      ],
+      providers: [provideRouter([]), provideMockKeycloak(keycloak)],
     }).compileComponents();
   });
 
   afterEach(() => {
     localStorage.clear();
-    vi.restoreAllMocks();
   });
 
-  it('should render navigation, toggle theme, switch demo persona, and logout', async () => {
+  it('should render navigation, toggle theme, and trigger Keycloak logout', async () => {
     const auth = TestBed.inject(AuthService);
-    const router = TestBed.inject(Router);
-    const navSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
-
-    await auth.login('admin');
+    keycloak.authenticateAs('admin');
+    auth.syncUser();
 
     const fixture = TestBed.createComponent(AppShell);
     fixture.detectChanges();
@@ -37,7 +35,7 @@ describe('AppShell', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Rodrigo da Silva Santos');
-    expect(el.textContent).toContain('Demo OIDC');
+    expect(el.textContent).toContain('Keycloak');
 
     const themeBtn = el.querySelector<HTMLButtonElement>('.icon-btn');
     themeBtn?.click();
@@ -45,16 +43,9 @@ describe('AppShell', () => {
     expect(document.documentElement.classList.contains('light-theme')).toBe(true);
 
     const component = fixture.componentInstance as unknown as {
-      switchDemoPersona: (id: 'admin' | 'user') => Promise<void>;
       logout: () => Promise<void>;
     };
-
-    await component.switchDemoPersona('user');
-    expect(auth.state().username).toBe('user');
-    expect(navSpy).toHaveBeenCalledWith(['/dashboard']);
-
     await component.logout();
-    expect(auth.isAuthenticated()).toBe(false);
-    expect(navSpy).toHaveBeenCalledWith(['/login']);
+    expect(keycloak.logout).toHaveBeenCalledTimes(1);
   });
 });

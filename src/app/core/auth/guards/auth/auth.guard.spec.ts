@@ -1,18 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, provideRouter, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { AUTH_PROVIDER } from '../../models/auth-provider.model';
-import { MockOidcAuthAdapter } from '../../adapters/mock-oidc-auth/mock-oidc-auth.adapter';
-import { AuthService } from '../../services/auth/auth.service';
+import { createMockKeycloak, MockKeycloakInstance, provideMockKeycloak } from '../../testing/keycloak-test.mock';
 import { authGuard } from './auth.guard';
 
 describe('authGuard', () => {
+  let keycloak: MockKeycloakInstance;
+
   beforeEach(() => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     TestBed.configureTestingModule({
-      providers: [
-        provideRouter([]),
-        { provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter },
-      ],
+      providers: [provideRouter([]), provideMockKeycloak(keycloak)],
     });
   });
 
@@ -20,8 +18,7 @@ describe('authGuard', () => {
     localStorage.clear();
   });
 
-  it('should redirect unauthenticated users to /login with returnUrl and allow authenticated users', async () => {
-    const authService = TestBed.inject(AuthService);
+  it('should redirect unauthenticated users to /login with returnUrl and allow authenticated users', () => {
     const route = {} as unknown as ActivatedRouteSnapshot;
     const state = { url: '/admin' } as unknown as RouterStateSnapshot;
 
@@ -29,7 +26,7 @@ describe('authGuard', () => {
     expect(blocked instanceof UrlTree).toBe(true);
     expect((blocked as UrlTree).toString()).toBe('/login?returnUrl=%2Fadmin');
 
-    await authService.login('user');
+    keycloak.authenticateAs('user');
     const allowed = TestBed.runInInjectionContext(() => authGuard(route, state));
     expect(allowed).toBe(true);
   });

@@ -1,6 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { AUTH_PROVIDER, AuthService, MockOidcAuthAdapter } from '@core/auth';
+import { AuthService } from '@core/auth';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '@core/auth/testing/keycloak-test.mock';
 import { HasRoleDirective } from './has-role.directive';
 
 @Component({
@@ -14,11 +19,14 @@ import { HasRoleDirective } from './has-role.directive';
 class HostComponent {}
 
 describe('HasRoleDirective', () => {
+  let keycloak: MockKeycloakInstance;
+
   beforeEach(async () => {
     localStorage.clear();
+    keycloak = createMockKeycloak();
     await TestBed.configureTestingModule({
       imports: [HostComponent],
-      providers: [{ provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter }],
+      providers: [provideMockKeycloak(keycloak)],
     }).compileComponents();
   });
 
@@ -26,7 +34,7 @@ describe('HasRoleDirective', () => {
     localStorage.clear();
   });
 
-  it('should render and clear views reactively as user roles change', async () => {
+  it('should render and clear views reactively as user roles change', () => {
     const auth = TestBed.inject(AuthService);
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();
@@ -35,17 +43,20 @@ describe('HasRoleDirective', () => {
     expect(host.querySelector('.admin-only')).toBeNull();
     expect(host.querySelector('.multi-role')).toBeNull();
 
-    await auth.login('admin');
+    keycloak.authenticateAs('admin');
+    auth.syncUser();
     fixture.detectChanges();
     expect(host.querySelector('.admin-only')).toBeTruthy();
     expect(host.querySelector('.multi-role')).toBeTruthy();
 
-    await auth.login('user');
+    keycloak.authenticateAs('user');
+    auth.syncUser();
     fixture.detectChanges();
     expect(host.querySelector('.admin-only')).toBeNull();
     expect(host.querySelector('.multi-role')).toBeTruthy();
 
-    await auth.logout();
+    keycloak.clearAuth();
+    auth.syncUser();
     fixture.detectChanges();
     expect(host.querySelector('.multi-role')).toBeNull();
   });
