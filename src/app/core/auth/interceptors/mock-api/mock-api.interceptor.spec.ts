@@ -1,9 +1,18 @@
-import { HttpClient, HttpErrorResponse, provideHttpClient, withInterceptors } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpErrorResponse,
+  provideHttpClient,
+  withInterceptors,
+} from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../services/auth/auth.service';
-import { createMockKeycloak, MockKeycloakInstance, provideMockKeycloak } from '../../testing/keycloak-test.mock';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '../../testing/keycloak-test.mock';
 import { authBearerInterceptor } from '../auth-bearer/auth-bearer.interceptor';
 import { mockApiInterceptor } from './mock-api.interceptor';
 

@@ -18,14 +18,7 @@ import { AppShell, HasRoleDirective, TitleCaseCustomPipe } from '@shared/index';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [
-    JsonPipe,
-    MatIconModule,
-    RouterLink,
-    AppShell,
-    HasRoleDirective,
-    TitleCaseCustomPipe,
-  ],
+  imports: [JsonPipe, MatIconModule, RouterLink, AppShell, HasRoleDirective, TitleCaseCustomPipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

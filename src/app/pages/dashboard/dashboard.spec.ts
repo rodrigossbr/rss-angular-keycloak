@@ -66,6 +66,25 @@ describe('Dashboard', () => {
     fixture.detectChanges();
     expect(el.textContent).toContain('granted');
 
+    keycloak.updateToken.mockResolvedValueOnce(false);
+    await component.forceRefresh();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('ainda está válido');
+
+    keycloak.authenticateAs('user');
+    auth.syncUser();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Perfil sem role');
+
+    await component.testAdminEndpoint();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('HTTP 403');
+
+    keycloak.tokenParsed = { preferred_username: 'no-exp', realm_access: { roles: ['user'] } };
+    auth.syncUser();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('00:00');
+
     fixture.destroy();
   });
 });

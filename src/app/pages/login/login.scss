@@ -7,8 +7,7 @@
   padding: 2rem 1.25rem;
   background:
     radial-gradient(circle at 20% 20%, rgba(29, 78, 216, 0.2), transparent 42%),
-    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.16), transparent 42%),
-    var(--rss-bg);
+    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.16), transparent 42%), var(--rss-bg);
 }
 
 .login-topbar {

@@ -1,7 +1,16 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, provideRouter, RouterStateSnapshot, UrlTree } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  provideRouter,
+  RouterStateSnapshot,
+  UrlTree,
+} from '@angular/router';
 import { AuthService } from '../../services/auth/auth.service';
-import { createMockKeycloak, MockKeycloakInstance, provideMockKeycloak } from '../../testing/keycloak-test.mock';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '../../testing/keycloak-test.mock';
 import { roleGuard } from './role.guard';
 
 describe('roleGuard', () => {

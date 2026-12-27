@@ -2,7 +2,11 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { createMockKeycloak, MockKeycloakInstance, provideMockKeycloak } from '../../testing/keycloak-test.mock';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '../../testing/keycloak-test.mock';
 import { authBearerInterceptor } from './auth-bearer.interceptor';
 
 describe('authBearerInterceptor', () => {

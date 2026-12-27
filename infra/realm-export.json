@@ -2,6 +2,9 @@
   "realm": "RssRealm",
   "enabled": true,
   "sslRequired": "external",
+  "browserSecurityHeaders": {
+    "contentSecurityPolicy": "frame-src 'self'; frame-ancestors 'self' http://localhost:4200 https://rodrigossbr.github.io; object-src 'none';"
+  },
   "roles": {
     "realm": [
       {
@@ -24,12 +27,15 @@
       "rootUrl": "http://localhost:4200",
       "baseUrl": "http://localhost:4200",
       "redirectUris": [
+        "http://localhost:4200",
         "http://localhost:4200/*",
+        "https://rodrigossbr.github.io/rss-angular-keycloak",
         "https://rodrigossbr.github.io/rss-angular-keycloak/*"
       ],
       "webOrigins": [
         "http://localhost:4200",
-        "https://rodrigossbr.github.io"
+        "https://rodrigossbr.github.io",
+        "+"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",

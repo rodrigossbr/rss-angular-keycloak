@@ -2,7 +2,13 @@
   <header class="shell-header">
     <div class="header-left">
       <a routerLink="/dashboard" class="brand-link">
-        <img ngSrc="img/logo-keycloak.svg" width="34" height="34" priority alt="RSS Angular Keycloak" />
+        <img
+          ngSrc="img/logo-keycloak.svg"
+          width="34"
+          height="34"
+          priority
+          alt="RSS Angular Keycloak"
+        />
         <div class="brand-text">
           <span class="brand-title">RSS Keycloak</span>
           <span class="brand-sub">OIDC &amp; RBAC</span>
@@ -38,7 +44,9 @@
         type="button"
         class="icon-btn"
         (click)="theme.toggleTheme()"
-        [attr.aria-label]="theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+        [attr.aria-label]="
+          theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'
+        "
         [title]="theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
       >
         <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
@@ -92,7 +100,11 @@
         <span>Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/rodrigossbr/rss-angular-keycloak" target="_blank" rel="noopener">
+        <a
+          href="https://github.com/rodrigossbr/rss-angular-keycloak"
+          target="_blank"
+          rel="noopener"
+        >
           GitHub
         </a>
         <a href="https://www.npmjs.com/package/@rssbr/state-store" target="_blank" rel="noopener">

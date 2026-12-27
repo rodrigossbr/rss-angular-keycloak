@@ -15,8 +15,7 @@ export class Forbidden {
   protected readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
 
-  protected readonly requiredRoles =
-    this.route.snapshot.queryParamMap.get('required') ?? 'admin';
+  protected readonly requiredRoles = this.route.snapshot.queryParamMap.get('required') ?? 'admin';
 
   protected async switchAccount(): Promise<void> {
     await this.auth.logout();

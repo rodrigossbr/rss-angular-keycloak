@@ -33,6 +33,7 @@ export const appConfig: ApplicationConfig = {
         pkceMethod: 'S256',
         checkLoginIframe: false,
         silentCheckSsoRedirectUri: silentCheckSsoUri,
+        messageReceiveTimeout: 25000,
         responseMode: 'query',
         flow: 'standard',
       },

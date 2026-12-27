@@ -15,9 +15,7 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
   }
 
   const authHeader = req.headers.get('Authorization');
-  const headers = new HttpHeaders(
-    authHeader ? { 'X-Echo-Authorization': authHeader } : {},
-  );
+  const headers = new HttpHeaders(authHeader ? { 'X-Echo-Authorization': authHeader } : {});
 
   if (!authHeader?.startsWith('Bearer ')) {
     return throwError(

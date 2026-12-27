@@ -31,7 +31,7 @@
   ],
   "scripts": {
     "ng": "ng",
-    "prestart": "docker compose -f keycloak/docker-compose.yml down -v && docker compose -f keycloak/docker-compose.yml up -d --wait",
+    "prestart": "docker compose -f infra/docker-compose.yml down -v && docker compose -f infra/docker-compose.yml up -d --wait",
     "start": "ng serve --open",
     "build": "ng build",
     "build:gh-pages": "ng build --configuration=gh-pages --base-href /rss-angular-keycloak/",

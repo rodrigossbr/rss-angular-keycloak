@@ -4,8 +4,7 @@
   flex-direction: column;
   background:
     radial-gradient(circle at top left, rgba(29, 78, 216, 0.14), transparent 38%),
-    radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 36%),
-    var(--rss-bg);
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 36%), var(--rss-bg);
 }
 
 .shell-header {
@@ -73,7 +72,9 @@
   font-weight: 600;
   color: var(--rss-text-muted);
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .nav-link mat-icon {

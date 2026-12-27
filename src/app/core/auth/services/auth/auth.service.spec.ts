@@ -1,5 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { createMockKeycloak, MockKeycloakInstance, provideMockKeycloak } from '../../testing/keycloak-test.mock';
+import {
+  createMockKeycloak,
+  MockKeycloakInstance,
+  provideMockKeycloak,
+} from '../../testing/keycloak-test.mock';
 import { AuthService } from './auth.service';
 
 describe('AuthService', () => {
@@ -48,6 +52,14 @@ describe('AuthService', () => {
 
     expect(await service.refreshSession(30)).toBe(true);
     expect(keycloak.updateToken).toHaveBeenCalledWith(30);
+
+    keycloak.updateToken.mockResolvedValueOnce(false);
+    expect(await service.refreshSession()).toBe(false);
+
+    keycloak.tokenParsed = { preferred_username: 'guest-only' };
+    service.syncUser();
+    expect(service.fullName()).toBe('guest-only');
+    expect(service.roles()).toEqual([]);
 
     await service.logout();
     const logoutCall = keycloak.logout.mock.calls[0]?.[0] as { redirectUri?: string } | undefined;

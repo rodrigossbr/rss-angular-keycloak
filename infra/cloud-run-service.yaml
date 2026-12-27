@@ -8,9 +8,9 @@
 #        - rss-angular-keycloak-admin-password
 #      Conceda roles/secretmanager.secretAccessor à Compute Engine default service account.
 #   4. Faça build/deploy manual (ou via tag Git v*.*.* no GitHub Actions):
-#        gcloud builds submit ./keycloak \
+#        gcloud builds submit ./infra \
 #          --tag us-central1-docker.pkg.dev/rss-angular-keycloak/rss-apps/rss-angular-keycloak-iam:1.0.0
-#        gcloud run services replace keycloak/infra/cloud-run-service.yaml --region=us-central1
+#        gcloud run services replace infra/cloud-run-service.yaml --region=us-central1
 #        gcloud run services add-iam-policy-binding rss-angular-keycloak-iam \
 #          --region=us-central1 --member="allUsers" --role="roles/run.invoker"
 
@@ -51,6 +51,10 @@ spec:
               value: 'true'
             - name: KC_HOSTNAME_STRICT
               value: 'false'
+            - name: KC_CACHE
+              value: local
+            - name: JAVA_OPTS_APPEND
+              value: '-XX:MaxRAMPercentage=70.0'
           resources:
             limits:
               cpu: 1000m

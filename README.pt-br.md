@@ -36,7 +36,7 @@ npm install
 npm start
 ```
 
-O script `prestart` sobe automaticamente um container limpo do **Keycloak 26** importando `keycloak/realm-export.json` (`RssRealm`, PKCE `S256`, roles `admin` e `user`), aguarda o healthcheck `/health/ready` responder `200` e abre o Angular em `http://localhost:4200`.
+O script `prestart` sobe automaticamente um container limpo do **Keycloak 26** importando `infra/realm-export.json` (`RssRealm`, PKCE `S256`, roles `admin` e `user`), aguarda o healthcheck `/health/ready` responder `200` e abre o Angular em `http://localhost:4200`.
 
 ### Credenciais de Teste (`RssRealm`)
 
@@ -50,7 +50,7 @@ O script `prestart` sobe automaticamente um container limpo do **Keycloak 26** i
 
 ## ☁️ Publicação do Keycloak 26 no Google Cloud Run + GitHub Pages
 
-1. Crie o projeto GCP (`rss-angular-keycloak`), o Artifact Registry (`rss-apps`), o secret `rss-angular-keycloak-admin-password` no Secret Manager e o Workload Identity Federation (veja instruções em [`keycloak/infra/cloud-run-service.yaml`](./keycloak/infra/cloud-run-service.yaml)).
+1. Crie o projeto GCP (`rss-angular-keycloak`), o Artifact Registry (`rss-apps`), o secret `rss-angular-keycloak-admin-password` no Secret Manager e o Workload Identity Federation (veja instruções em [`infra/cloud-run-service.yaml`](./infra/cloud-run-service.yaml)).
 2. Envie uma tag (ex.: `v1.0.0`) ou execute `.github/workflows/deploy-keycloak.yml` para compilar e publicar a imagem otimizada do Keycloak 26 no Cloud Run.
 3. Cadastre a URL gerada do Cloud Run em **GitHub Settings → Secrets and variables → Actions → Variables** como `KEYCLOAK_URL` (ou atualize `src/environments/environment.gh-pages.ts`).
 4. Ative **Settings → Pages → Source: GitHub Actions** — `.github/workflows/deploy-demo.yml` publica o frontend conectado diretamente ao Keycloak 26 real.
@@ -71,11 +71,11 @@ npm run build:gh-pages # Build para GitHub Pages
 ## 📂 Estrutura do Projeto
 
 ```text
-keycloak/
+infra/
 ├── Dockerfile               # Keycloak 26 pré-compilado (--db=dev-mem + RssRealm embutido)
 ├── docker-compose.yml       # Keycloak 26 local com healthcheck nativo
 ├── realm-export.json        # RssRealm (PKCE S256, URIs localhost + GitHub Pages, roles)
-└── infra/cloud-run-service.yaml
+└── cloud-run-service.yaml   # Manifesto Google Cloud Run Always Free Tier
 src/app/
 ├── core/
 │   ├── auth/                # AuthService (@rssbr/state-store), guards, Bearer interceptor

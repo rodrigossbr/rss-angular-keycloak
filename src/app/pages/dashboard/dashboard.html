@@ -40,7 +40,9 @@
             <mat-icon>badge</mat-icon>
             Identidade Autenticada
           </h2>
-          <p class="rss-card-subtitle">Extraída diretamente do ID/Access Token (sem chamadas extras)</p>
+          <p class="rss-card-subtitle">
+            Extraída diretamente do ID/Access Token (sem chamadas extras)
+          </p>
         </div>
         <span class="rss-badge rss-badge-success">Autenticado</span>
       </div>
@@ -52,7 +54,9 @@
         </div>
         <div class="identity-item">
           <dt>Username</dt>
-          <dd><code>{{ auth.state().username }}</code></dd>
+          <dd>
+            <code>{{ auth.state().username }}</code>
+          </dd>
         </div>
         <div class="identity-item">
           <dt>E-mail</dt>
@@ -60,7 +64,9 @@
         </div>
         <div class="identity-item">
           <dt>Subject (sub)</dt>
-          <dd><code class="mono-sm">{{ auth.state().id }}</code></dd>
+          <dd>
+            <code class="mono-sm">{{ auth.state().id }}</code>
+          </dd>
         </div>
         <div class="identity-item">
           <dt>Roles do Realm</dt>

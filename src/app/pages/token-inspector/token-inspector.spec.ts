@@ -29,7 +29,10 @@ describe('TokenInspector', () => {
 
   it('should render encoded JWT segments, decoded claims, copy token, and refresh', async () => {
     vi.useFakeTimers();
-    const writeText = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('denied'));
+    const writeText = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('denied'));
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText },
       configurable: true,
@@ -63,5 +66,12 @@ describe('TokenInspector', () => {
     await component.copyToken();
     await component.refreshToken();
     expect(keycloak.updateToken).toHaveBeenCalledWith(-1);
+
+    Object.defineProperty(navigator, 'clipboard', {
+      value: undefined,
+      configurable: true,
+    });
+    await component.copyToken();
+    expect(el.textContent).toContain('Copiar JWT');
   });
 });

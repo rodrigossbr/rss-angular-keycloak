@@ -9,7 +9,7 @@ Stack: Angular 21 (`@angular/core@^21.2.4`), Keycloak 26 (`keycloak-angular@^21.
 
 ## Auth & Deploy Architecture
 - 100% real **Keycloak 26** OIDC integration (`Authorization Code Flow + PKCE S256`, Silent SSO, `withAutoRefreshToken()`).
-- Locally runs via Docker Compose (`keycloak/docker-compose.yml`); on GitHub Pages connects to the optimized Keycloak 26 container deployed on Google Cloud Run (`keycloak/Dockerfile` + `keycloak/infra/cloud-run-service.yaml` + `.github/workflows/deploy-keycloak.yml`).
+- Locally runs via Docker Compose (`infra/docker-compose.yml`); on GitHub Pages connects to the optimized Keycloak 26 container deployed on Google Cloud Run (`infra/Dockerfile` + `infra/cloud-run-service.yaml` + `.github/workflows/deploy-keycloak.yml`).
 - `AuthService` and `ThemeService` extend `StateStoreService<T>` from `@rssbr/state-store` with `storage: 'local'` and `syncTabs: true`.
 - Redirect URIs resolve against `document.baseURI` so both `/` (localhost) and `/rss-angular-keycloak/` (GitHub Pages) work identically.
 - Validate after edits: `npm run lint && npm run test:coverage && npm run build && npm run build:gh-pages`.

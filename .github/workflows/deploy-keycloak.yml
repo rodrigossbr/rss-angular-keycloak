@@ -56,7 +56,7 @@ jobs:
 
       - name: Build and push Keycloak image via Cloud Build
         run: |
-          gcloud builds submit ./keycloak \
+          gcloud builds submit ./infra \
             --project="${{ env.GCP_PROJECT_ID }}" \
             --tag="${{ steps.meta.outputs.image }}"
 
@@ -72,7 +72,7 @@ jobs:
       - name: Deploy Keycloak service to Cloud Run
         run: |
           sed "s|image: us-central1-docker.pkg.dev/rss-angular-keycloak/rss-apps/rss-angular-keycloak-iam:.*|image: ${{ steps.digest.outputs.ref }}|" \
-            keycloak/infra/cloud-run-service.yaml \
+            infra/cloud-run-service.yaml \
             | gcloud run services replace - \
                 --project="${{ env.GCP_PROJECT_ID }}" \
                 --region="${{ env.GCP_REGION }}"
