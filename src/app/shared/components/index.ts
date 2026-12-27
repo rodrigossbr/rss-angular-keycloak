@@ -1,2 +1,1 @@
-
-export * from './toolbar/toolbar';
+export * from './app-shell/app-shell';

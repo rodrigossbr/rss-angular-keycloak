@@ -1,0 +1,52 @@
+<app-shell>
+  <div class="rss-page-header">
+    <div>
+      <h1 class="rss-page-title">Console Administrativo (RBAC)</h1>
+      <p class="rss-page-desc">
+        Área restrita protegida por <code>roleGuard</code> exigindo a role <code>admin</code> no
+        realm <code>RssRealm</code>.
+      </p>
+    </div>
+
+    <a routerLink="/dashboard" class="rss-btn rss-btn-secondary">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Voltar ao Dashboard</span>
+    </a>
+  </div>
+
+  <div class="admin-banner">
+    <mat-icon>verified_user</mat-icon>
+    <div>
+      <strong>Acesso autorizado para {{ auth.fullName() | titleUpperCase }}</strong>
+      <p>
+        Sua sessão validou a role <code>admin</code> nos claims JWT e passou pelos guards
+        <code>authGuard</code> e <code>roleGuard</code>.
+      </p>
+    </div>
+  </div>
+
+  <section class="rss-card">
+    <div class="rss-card-header">
+      <div>
+        <h2 class="rss-card-title">
+          <mat-icon>security</mat-icon>
+          Checklist de Arquitetura de Segurança
+        </h2>
+        <p class="rss-card-subtitle">Controles OIDC/OAuth2 implementados neste starter enterprise</p>
+      </div>
+      <span class="rss-badge rss-badge-success">5 / 5 Ativos</span>
+    </div>
+
+    <div class="policy-list">
+      @for (policy of policies; track policy.label) {
+        <div class="policy-item">
+          <div>
+            <strong>{{ policy.label }}</strong>
+            <p>{{ policy.detail }}</p>
+          </div>
+          <span class="rss-badge rss-badge-success">{{ policy.status }}</span>
+        </div>
+      }
+    </div>
+  </section>
+</app-shell>

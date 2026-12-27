@@ -1,0 +1,87 @@
+.forbidden-card {
+  max-width: 580px;
+  margin: 2rem auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2.25rem 2rem;
+}
+
+.forbidden-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--rss-danger-bg);
+  color: var(--rss-danger);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forbidden-icon mat-icon {
+  font-size: 34px;
+  width: 34px;
+  height: 34px;
+}
+
+.forbidden-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.forbidden-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--rss-text-muted);
+  max-width: 440px;
+  line-height: 1.5;
+}
+
+.roles-comparison {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.role-box {
+  padding: 0.85rem;
+  border-radius: var(--rss-radius-sm);
+  background: var(--rss-surface-elevated);
+  border: 1px solid var(--rss-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.role-label {
+  font-size: 0.76rem;
+  color: var(--rss-text-muted);
+  font-weight: 600;
+}
+
+.current-roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.forbidden-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .roles-comparison {
+    grid-template-columns: 1fr;
+  }
+}

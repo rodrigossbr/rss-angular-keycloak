@@ -1,0 +1,120 @@
+<div class="shell-layout">
+  <header class="shell-header">
+    <div class="header-left">
+      <a routerLink="/dashboard" class="brand-link">
+        <img ngSrc="img/logo-keycloak.svg" width="34" height="34" priority alt="RSS Angular Keycloak" />
+        <div class="brand-text">
+          <span class="brand-title">RSS Keycloak</span>
+          <span class="brand-sub">OIDC &amp; RBAC</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          <mat-icon>space_dashboard</mat-icon>
+          <span>Dashboard</span>
+        </a>
+        <a routerLink="/tokens" routerLinkActive="active" class="nav-link">
+          <mat-icon>vpn_key</mat-icon>
+          <span>Token JWT</span>
+        </a>
+        <a routerLink="/admin" routerLinkActive="active" class="nav-link">
+          <mat-icon>admin_panel_settings</mat-icon>
+          <span>Admin</span>
+          @if (!auth.hasRole('admin')) {
+            <mat-icon class="lock-hint" aria-hidden="true">lock</mat-icon>
+          }
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <span
+        class="rss-badge"
+        [class.rss-badge-warning]="auth.isDemoMode"
+        [class.rss-badge-success]="!auth.isDemoMode"
+      >
+        <mat-icon class="badge-icon">{{ auth.isDemoMode ? 'science' : 'verified_user' }}</mat-icon>
+        {{ auth.isDemoMode ? 'Demo OIDC' : 'Keycloak OIDC' }}
+      </span>
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggleTheme()"
+        [attr.aria-label]="theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+        [title]="theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+      >
+        <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      <button
+        type="button"
+        class="user-pill"
+        [matMenuTriggerFor]="userMenu"
+        aria-label="Menu da conta"
+      >
+        <span class="user-avatar">
+          {{ auth.fullName().charAt(0).toUpperCase() }}
+        </span>
+        <span class="user-label">{{ auth.fullName() | titleUpperCase }}</span>
+        <mat-icon>expand_more</mat-icon>
+      </button>
+
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <div class="menu-user-info">
+          <strong>{{ auth.fullName() | titleUpperCase }}</strong>
+          <span>{{ auth.state().email }}</span>
+          <div class="menu-roles">
+            @for (role of auth.roles(); track role) {
+              <span class="rss-badge rss-badge-info">{{ role }}</span>
+            }
+          </div>
+        </div>
+
+        @if (auth.isDemoMode) {
+          <button type="button" mat-menu-item (click)="switchDemoPersona('admin')">
+            <mat-icon>shield</mat-icon>
+            <span>Trocar para Admin (Demo)</span>
+          </button>
+          <button type="button" mat-menu-item (click)="switchDemoPersona('user')">
+            <mat-icon>person</mat-icon>
+            <span>Trocar para Usuário (Demo)</span>
+          </button>
+        }
+
+        <button type="button" mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Sair da Sessão</span>
+        </button>
+      </mat-menu>
+    </div>
+  </header>
+
+  <main class="shell-main">
+    <div class="shell-container">
+      <ng-content />
+    </div>
+  </main>
+
+  <footer class="shell-footer">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        <span>
+          &copy; {{ currentYear }} <strong>RSS Angular Keycloak</strong>
+          <span class="footer-version">v{{ appVersion }}</span> &bull; Todos os direitos reservados.
+        </span>
+        <span>Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/rodrigossbr/rss-angular-keycloak" target="_blank" rel="noopener">
+          GitHub
+        </a>
+        <a href="https://www.npmjs.com/package/@rssbr/state-store" target="_blank" rel="noopener">
+          &#64;rssbr/state-store
+        </a>
+        <a href="https://www.npmjs.com/org/rssbr" target="_blank" rel="noopener">npm</a>
+      </div>
+    </div>
+  </footer>
+</div>

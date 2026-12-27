@@ -1,37 +1,46 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
-import {AuthService} from '../../core/auth';
-import {MatCardModule} from '@angular/material/card';
-import {MatButton} from '@angular/material/button';
-import {MatIconModule} from '@angular/material/icon';
+import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService, DEMO_PERSONAS, DemoPersona, DemoPersonaId } from '@core/auth';
+import { ThemeService } from '@core/services/theme/theme.service';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-login',
-  imports: [
-    MatCardModule,
-    MatIconModule,
-    MatButton
-  ],
+  imports: [NgOptimizedImage, MatIconModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Login implements OnInit {
+export class Login {
+  protected readonly auth = inject(AuthService);
+  protected readonly theme = inject(ThemeService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
-  private readonly authService = inject(AuthService);
+  protected readonly loading = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly appVersion = environment.version;
+  protected readonly demoPersonas: readonly DemoPersona[] = [
+    DEMO_PERSONAS.admin,
+    DEMO_PERSONAS.user,
+  ];
 
-  public loading = signal(true);
-
-  public ngOnInit(): void {
-    setTimeout(() => {
-      this.loading.set(false);
-    }, 1000)
-  }
-
-  public async login() {
+  protected async login(personaId?: DemoPersonaId): Promise<void> {
     this.loading.set(true);
+    this.errorMessage.set(null);
+
     try {
-      await this.authService.login();
-    } catch (error) {
-      console.error('Erro ao redirecionar para o Keycloak', error);
+      await this.auth.login(personaId);
+      if (this.auth.isAuthenticated()) {
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/dashboard';
+        await this.router.navigateByUrl(returnUrl);
+      }
+    } catch {
+      this.errorMessage.set(
+        'Não foi possível conectar ao servidor Keycloak. Verifique se o Docker está ativo em http://localhost:8080.',
+      );
       this.loading.set(false);
     }
   }

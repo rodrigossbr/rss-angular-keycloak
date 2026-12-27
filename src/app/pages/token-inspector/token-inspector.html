@@ -1,0 +1,70 @@
+<app-shell>
+  <div class="rss-page-header">
+    <div>
+      <h1 class="rss-page-title">Inspetor de Token JWT (OIDC)</h1>
+      <p class="rss-page-desc">
+        Visualize a estrutura completa do Access Token (Header, Payload e Assinatura) e os claims
+        utilizados para autorização no frontend.
+      </p>
+    </div>
+
+    <div class="token-actions">
+      <button type="button" class="rss-btn rss-btn-secondary" (click)="copyToken()">
+        <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
+        <span>{{ copied() ? 'Token Copiado!' : 'Copiar JWT' }}</span>
+      </button>
+      <button
+        type="button"
+        class="rss-btn rss-btn-primary"
+        [disabled]="refreshing()"
+        (click)="refreshToken()"
+      >
+        <mat-icon>autorenew</mat-icon>
+        <span>{{ refreshing() ? 'Renovando...' : 'Gerar Novo Token' }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="rss-grid-2">
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">
+            <mat-icon>code</mat-icon>
+            Access Token Codificado (Base64URL)
+          </h2>
+          <p class="rss-card-subtitle">Segmentos destacados: Header &bull; Payload &bull; Signature</p>
+        </div>
+        <span class="rss-badge rss-badge-info">RS256</span>
+      </div>
+
+      <div class="jwt-raw">
+        <span class="jwt-header">{{ jwtParts().header }}</span>.<span class="jwt-payload">{{
+          jwtParts().payload
+        }}</span
+        >.<span class="jwt-signature">{{ jwtParts().signature }}</span>
+      </div>
+
+      <div class="jwt-legend">
+        <span class="legend-item"><i class="dot dot-header"></i> Header</span>
+        <span class="legend-item"><i class="dot dot-payload"></i> Payload (Claims)</span>
+        <span class="legend-item"><i class="dot dot-signature"></i> Signature</span>
+      </div>
+    </section>
+
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">
+            <mat-icon>data_object</mat-icon>
+            Claims Decodificados
+          </h2>
+          <p class="rss-card-subtitle">Payload utilizado por <code>AuthService</code> e <code>roleGuard</code></p>
+        </div>
+        <span class="rss-badge rss-badge-success">OIDC Claims</span>
+      </div>
+
+      <pre class="rss-code-block">{{ decodedClaims() | json }}</pre>
+    </section>
+  </div>
+</app-shell>

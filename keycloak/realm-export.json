@@ -1,29 +1,59 @@
 {
   "realm": "RssRealm",
   "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Administrador com acesso total ao console RBAC e auditoria"
+      },
+      {
+        "name": "user",
+        "description": "Usuário padrão autenticado"
+      }
+    ]
+  },
   "clients": [
     {
       "clientId": "angular-app",
       "enabled": true,
       "publicClient": true,
       "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
       "rootUrl": "http://localhost:4200",
       "baseUrl": "http://localhost:4200",
       "redirectUris": ["http://localhost:4200/*"],
-      "webOrigins": [
-        "http://localhost:4200",
-        "+"
-      ],
-      "standardFlowEnabled": true
+      "webOrigins": ["http://localhost:4200", "+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
     }
   ],
   "users": [
     {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin@rssdev.com.br",
+      "firstName": "rodrigo",
+      "lastName": "da silva santos",
+      "realmRoles": ["admin", "user"],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ]
+    },
+    {
       "username": "user",
       "enabled": true,
-      "email": "user@sample.com",
-      "firstName": "user",
-      "lastName": "test",
+      "emailVerified": true,
+      "email": "maria@rssdev.com.br",
+      "firstName": "maria",
+      "lastName": "de souza",
+      "realmRoles": ["user"],
       "credentials": [
         {
           "type": "password",

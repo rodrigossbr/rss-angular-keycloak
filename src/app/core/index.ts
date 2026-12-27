@@ -1,2 +1,3 @@
 export * from './auth';
-export * from './guards';
+export * from './services/protected-api/protected-api.service';
+export * from './services/theme/theme.service';

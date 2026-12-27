@@ -1,5 +1,7 @@
-import { environment as environmentDefault } from './environment.default';
+import { AppEnvironment, environment as environmentDefault } from './environment.default';
 
-export const environment = {
+export const environment: AppEnvironment = {
   ...environmentDefault,
+  production: true,
+  demoMode: false,
 };

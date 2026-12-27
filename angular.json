@@ -23,10 +23,9 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
+            "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
@@ -34,9 +33,7 @@
                 "output": "/"
               }
             ],
-            "styles": [
-              "src/styles.scss"
-            ]
+            "styles": ["src/styles.scss"]
           },
           "configurations": {
             "production": {
@@ -53,6 +50,27 @@
                 }
               ],
               "outputHashing": "all"
+            },
+            "gh-pages": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.gh-pages.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -73,6 +91,9 @@
           "configurations": {
             "production": {
               "buildTarget": "rss-angular-keycloak:build:production"
+            },
+            "gh-pages": {
+              "buildTarget": "rss-angular-keycloak:build:gh-pages"
             },
             "development": {
               "buildTarget": "rss-angular-keycloak:build:development"

@@ -6,4 +6,7 @@ export interface UserState {
   lastName?: string;
   roles: string[];
   isAuthenticated: boolean;
+  authMode: 'keycloak' | 'demo';
+  tokenIssuedAt?: number;
+  tokenExpiresAt?: number;
 }

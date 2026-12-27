@@ -1,88 +1,101 @@
-# 🔐 RSS Angular Keycloak + State Management
-
-Este projeto é um ecossistema de demonstração de autenticação moderna, integrando Angular 21 com Keycloak 24 via OpenID Connect (OIDC). O diferencial técnico reside na persistência do estado de autenticação em um State Store customizado e no uso de Signals para reatividade.
-
 <div align="center">
-  <img src="docs/prints/home-page.png" alt="Página home" width="80%">
-  <p><em>Demonstração da Toolbar com autenticação ativa e nome formatado.</em></p>
+  <img src="./public/img/logo-keycloak.svg" alt="RSS Angular Keycloak" width="140" />
+  <h1>RSS Angular Keycloak</h1>
+  <p><strong>Enterprise Angular 21 + Keycloak 26 Authentication Starter — OIDC (PKCE S256), Silent SSO, RBAC, Bearer Interceptor &amp; Reactive Session State with <code>@rssbr/state-store</code></strong></p>
+
+  <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
+
+  [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-keycloak/)
+  [![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
+  [![Keycloak](https://img.shields.io/badge/Keycloak-26-000000?style=flat-square&logo=keycloak&logoColor=white)](https://www.keycloak.org/)
+  [![@rssbr/state-store](https://img.shields.io/badge/npm-@rssbr/state--store-cb3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@rssbr/state-store)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.9%20Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+  [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 </div>
 
-## 🛠️ Stack Tecnológica
+---
 
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![SCSS](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
-![Keycloak](https://img.shields.io/badge/Keycloak-000000?style=for-the-badge&logo=keycloak&logoColor=white)
-![NPM](https://img.shields.io/badge/NPM-CB3837?style=for-the-badge&logo=npm&logoColor=white)
+## ✨ Highlights
 
-* **Framework:** [Angular 21](https://v21.angular.dev) (Standalone Components, Signals, New App Initializer)
-* **Identity Provider:** [Keycloak 24](https://www.keycloak.org/) (Dockerized, OIDC - Authorization Code Flow + PKCE)
-* **State Management:** [@rssbr/state-store](https://www.npmjs.com/package/@rssbr/state-store) (Biblioteca open source para gerenciamento de estados)
-* **UI Library:** [Angular Material](https://material.angular.io)
+- **OIDC Authorization Code Flow + PKCE (`S256`):** Real **Keycloak 26** integration via `keycloak-angular` v21 & `keycloak-js` v26 with Silent SSO (`public/silent-check-sso.html`) and automatic token refresh.
+- **Interactive GitHub Pages Demo Mode:** Pluggable `AUTH_PROVIDER` adapter swaps seamlessly to `MockOidcAuthAdapter` on GitHub Pages — test Admin vs. User personas, live JWT inspection, RBAC 403 blocking, and Bearer Interceptor directly in the browser without Docker.
+- **End-to-End RBAC:** Functional `authGuard`, `redirectGuard`, `roleGuard` (redirecting unauthorized users to `/forbidden` HTTP 403), and a Signals-driven `*appHasRole` structural directive.
+- **HTTP Bearer Interceptor + API Tester:** `authBearerInterceptor` attaches `Authorization: Bearer <token>` to `/api/*` requests, verifiable live via `GET /api/profile` (200) and `GET /api/admin/audit` (200 / 403).
+- **Reactive State with [`@rssbr/state-store`](https://www.npmjs.com/package/@rssbr/state-store):** Both `AuthService` and `ThemeService` (Dark/Light) persist to `localStorage` with real-time **cross-tab synchronization** (`syncTabs: true`).
+- **Production Engineering Standards:** Standalone lazy-loaded routes, `ChangeDetectionStrategy.OnPush`, Signals, strict ESLint (`typescript-eslint` + `angular-eslint`), Vitest + V8 coverage, and GitHub Actions CI/CD.
 
+---
 
-## ⚡ Inicialização Rápida (Developer Experience)
+## 🚀 Quick Start
 
-O projeto foi configurado para que o ambiente de identidade seja efêmero e consistente. Toda vez que o comando de inicialização é executado, o banco de dados do Keycloak é resetado para garantir que as configurações do realm-export.json (CORS, Clients, Users) estejam sempre sincronizadas.
+### Option 1 — Full Local Stack with Keycloak 26 (Docker)
 
-**Pré-requisitos**
-
-- Docker & Docker Compose.
-- Node.js 20+ & npm.
-
-**Executando o ecossistema completo**
-
-Na raiz do projeto, execute apenas:
+Prerequisites: **Docker & Docker Compose**, **Node.js 20+**.
 
 ```bash
+npm install
 npm start
 ```
 
-**O que acontece por baixo dos panos?**
-O script executa um prestart que remove volumes antigos do Docker (down -v),
-sobe o Keycloak com a flag --import-realm e, em seguida, inicia o servidor do Angular com o comando ng serve.
+`npm start` automatically runs `prestart` to spin up a clean **Keycloak 26** container with `keycloak/realm-export.json` (`RssRealm`, PKCE `S256`, roles `admin` & `user`) and launches Angular on `http://localhost:4200`.
 
-## 🏗️ Arquitetura de Autenticação
+| Role | Username | Password | Access |
+| :--- | :---: | :---: | :--- |
+| **Admin** | `admin` | `123456` | Full access (Dashboard, JWT Inspector, Audit API, `/admin`) |
+| **Standard User** | `user` | `123456` | Standard access (`/admin` triggers `roleGuard` → HTTP 403) |
+| **Keycloak Console** (`http://localhost:8080`) | `admin` | `admin` | Realm Administration |
 
-A aplicação utiliza o fluxo **Authorization Code Flow** com **PKCE**.
+### Option 2 — Interactive Demo Mode (No Docker Required)
 
-**Diferenciais Implementados:**
+```bash
+npm run start:demo
+```
 
-- **Silent SSO Check:** Utiliza um iframe (silent-check-sso.html) para validar a sessão sem redirecionamentos visuais para o usuário.
-- **Token Claims Extraction:** Em vez de múltiplas chamadas à API de perfil, os dados do usuário (Nome, E-mail, Roles) são extraídos diretamente do **JWT (ID Token)** via tokenParsed, reduzindo a latência e evitando problemas de CORS desnecessários.
-- **App Initializer:** O boot do Angular é bloqueado até que o handshake com o Keycloak seja concluído, garantindo que a Toolbar nunca exiba estados inconsistentes.
+---
 
-## 🔑 Credenciais de Acesso (Ambiente Local)
+## 🧪 Quality & Builds
 
-> [!IMPORTANT]
-> **Keycloak Admin Console**
-> - **URL:** `http://localhost:8080`
-> - **Admin/Senha:** `admin` / `admin`
+```bash
+# Strict TypeScript + Angular ESLint
+npm run lint
 
-> [!NOTE]
-> **Usuário de Teste (App)**
-> - **Realm:** `RssRealm`
-> - **Usuário:** `user`
-> - **Senha:** `123456`
+# Run all unit tests with V8 coverage report
+npm run test:coverage
 
-## 🎨 Componentes Customizados
+# Production build (Keycloak OIDC)
+npm run build
 
-- **TitleCaseCustomPipe:** Pipe inteligente para formatação de nomes brasileiros, ignorando preposições (de, da, dos, etc).
-- **UserToolbar:** Componente reativo que consome o AuthService via Signals.
+# GitHub Pages build (Interactive Demo OIDC)
+npm run build:gh-pages
+```
 
-## 📂 Estrutura do Projeto
+---
 
-- **core/**: Singleton services, guards globais e modelos de estado (Auth, Keycloak).
-- **pages/**: Componentes de página (Smart Components) que representam as rotas.
-- **shared/**: Pipes, diretivas e componentes reutilizáveis (Dumb Components).
-- **public/**: Arquivos estáticos servidos na raiz (ex: silent-check-sso.html).
+## 📂 Architecture
+
+```text
+src/app/
+├── core/
+│   ├── auth/
+│   │   ├── adapters/        # KeycloakAuthAdapter & MockOidcAuthAdapter
+│   │   ├── guards/          # authGuard, redirectGuard, roleGuard
+│   │   ├── interceptors/    # authBearerInterceptor & mockApiInterceptor
+│   │   ├── models/          # AUTH_PROVIDER token, JWT claims, UserState
+│   │   └── services/auth/   # AuthService (extends @rssbr/state-store)
+│   └── services/            # ThemeService (Dark/Light) & ProtectedApiService
+├── pages/                   # Lazy-loaded: login, dashboard, token-inspector, admin, forbidden
+└── shared/                  # AppShell, *appHasRole directive, TitleCaseCustomPipe
+```
 
 <div align="center">
   <hr>
-  <p>Desenvolvido com 💻 e ☕ por <strong>Rodrigo S. Santos</strong></p>
-  <img src="https://img.shields.io/badge/Local-Imbé%2C%20RS-blue?style=flat-square&logo=googlemaps&logoColor=white" alt="Local">
+  <p>Developed with 💻 and ☕ by <strong>Rodrigo S. Santos</strong></p>
+  <img src="https://img.shields.io/badge/Location-Imbé%2C%20RS-blue?style=flat-square&logo=googlemaps&logoColor=white" alt="Location">
   <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
   </a>
-  <p>© 2026 Todos os direitos reservados.</p>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT">
+  </a>
+  <p>© 2026 All rights reserved.</p>
 </div>

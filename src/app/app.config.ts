@@ -1,47 +1,60 @@
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
+  EnvironmentProviders,
   inject,
+  Provider,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
-  provideZoneChangeDetection
+  provideZoneChangeDetection,
 } from '@angular/core';
-import {provideRouter} from '@angular/router';
+import { provideRouter } from '@angular/router';
+import { environment } from '@env/environment';
+import {
+  AutoRefreshTokenService,
+  provideKeycloak,
+  UserActivityService,
+  withAutoRefreshToken,
+} from 'keycloak-angular';
+import {
+  AUTH_PROVIDER,
+  authBearerInterceptor,
+  AuthService,
+  KeycloakAuthAdapter,
+  mockApiInterceptor,
+  MockOidcAuthAdapter,
+} from '@core/auth';
+import { routes } from './app.routes';
 
-import {routes} from './app.routes';
-import {AutoRefreshTokenService, provideKeycloak, UserActivityService, withAutoRefreshToken} from 'keycloak-angular';
-import {AuthService} from './core';
-import {environment} from '@env/environment';
-import {firstValueFrom, timer} from 'rxjs';
+const authProviders: (Provider | EnvironmentProviders)[] = environment.demoMode
+  ? [{ provide: AUTH_PROVIDER, useClass: MockOidcAuthAdapter }]
+  : [
+      AutoRefreshTokenService,
+      UserActivityService,
+      provideKeycloak({
+        config: environment.keycloak,
+        initOptions: {
+          onLoad: 'check-sso',
+          pkceMethod: 'S256',
+          checkLoginIframe: false,
+          silentCheckSsoRedirectUri: `${window.location.origin}/silent-check-sso.html`,
+          responseMode: 'query',
+          flow: 'standard',
+        },
+        features: [withAutoRefreshToken()],
+      }),
+      { provide: AUTH_PROVIDER, useClass: KeycloakAuthAdapter },
+    ];
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    AutoRefreshTokenService,
-    UserActivityService,
-    provideKeycloak({
-      config: environment.keycloak,
-      initOptions: {
-        onLoad: 'check-sso',
-        checkLoginIframe: false,
-        silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
-        enableLogging: true,
-        responseMode: 'query',
-        flow: 'standard'
-      },
-      features: [
-        withAutoRefreshToken()
-      ]
-    }),
+    ...authProviders,
     provideBrowserGlobalErrorListeners(),
+    provideHttpClient(withInterceptors([authBearerInterceptor, mockApiInterceptor])),
     provideRouter(routes),
-    provideZoneChangeDetection({eventCoalescing: true}),
-    provideAppInitializer(async () => {
-      const authService = inject(AuthService);
-
-      // Temporizador apenas pq deve aguardar subir o container do docker local,
-      // pode ser removido quando não usar o docker local
-      await firstValueFrom(timer(500));
-
-      await authService.syncUser();
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideAppInitializer(() => {
+      inject(AuthService).syncUser();
     }),
-  ]
+  ],
 };

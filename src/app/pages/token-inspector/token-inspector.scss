@@ -1,0 +1,63 @@
+.token-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.jwt-raw {
+  padding: 1rem;
+  border-radius: var(--rss-radius-sm);
+  background: var(--rss-surface-code);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--rss-font-mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  word-break: break-all;
+  color: #94a3b8;
+}
+
+.jwt-header {
+  color: #60a5fa;
+}
+
+.jwt-payload {
+  color: #38bdf8;
+}
+
+.jwt-signature {
+  color: #34d399;
+}
+
+.jwt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--rss-text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-header {
+  background: #60a5fa;
+}
+
+.dot-payload {
+  background: #38bdf8;
+}
+
+.dot-signature {
+  background: #34d399;
+}

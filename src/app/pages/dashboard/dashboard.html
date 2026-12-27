@@ -1,0 +1,205 @@
+<app-shell>
+  <div class="rss-page-header">
+    <div>
+      <h1 class="rss-page-title">Dashboard de Sessão OIDC</h1>
+      <p class="rss-page-desc">
+        Sessão ativa hidratada via JWT Claims e sincronizada entre abas com
+        <code>&#64;rssbr/state-store</code>.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <a routerLink="/tokens" class="rss-btn rss-btn-secondary">
+        <mat-icon>vpn_key</mat-icon>
+        <span>Inspecionar JWT</span>
+      </a>
+      <button
+        type="button"
+        class="rss-btn rss-btn-primary"
+        [disabled]="refreshing()"
+        (click)="forceRefresh()"
+      >
+        <mat-icon>autorenew</mat-icon>
+        <span>{{ refreshing() ? 'Renovando...' : 'Renovar Token' }}</span>
+      </button>
+    </div>
+  </div>
+
+  @if (refreshStatus(); as status) {
+    <div class="status-banner" role="status">
+      <mat-icon>check_circle</mat-icon>
+      <span>{{ status }}</span>
+    </div>
+  }
+
+  <div class="rss-grid-2 dashboard-grid">
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">
+            <mat-icon>badge</mat-icon>
+            Identidade Autenticada
+          </h2>
+          <p class="rss-card-subtitle">Extraída diretamente do ID/Access Token (sem chamadas extras)</p>
+        </div>
+        <span class="rss-badge rss-badge-success">Autenticado</span>
+      </div>
+
+      <dl class="identity-list">
+        <div class="identity-item">
+          <dt>Nome Formatado</dt>
+          <dd>{{ auth.fullName() | titleUpperCase }}</dd>
+        </div>
+        <div class="identity-item">
+          <dt>Username</dt>
+          <dd><code>{{ auth.state().username }}</code></dd>
+        </div>
+        <div class="identity-item">
+          <dt>E-mail</dt>
+          <dd>{{ auth.state().email }}</dd>
+        </div>
+        <div class="identity-item">
+          <dt>Subject (sub)</dt>
+          <dd><code class="mono-sm">{{ auth.state().id }}</code></dd>
+        </div>
+        <div class="identity-item">
+          <dt>Roles do Realm</dt>
+          <dd class="roles-row">
+            @for (role of auth.roles(); track role) {
+              <span
+                class="rss-badge"
+                [class.rss-badge-success]="role === 'admin'"
+                [class.rss-badge-info]="role !== 'admin'"
+              >
+                {{ role }}
+              </span>
+            }
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">
+            <mat-icon>timer</mat-icon>
+            Ciclo de Vida do Token &amp; RBAC
+          </h2>
+          <p class="rss-card-subtitle">Validade do Access Token e controle de acesso por role</p>
+        </div>
+        <span class="countdown-pill">{{ formattedCountdown() }}</span>
+      </div>
+
+      <div class="rbac-panel">
+        <div *appHasRole="'admin'" class="rbac-box rbac-allowed">
+          <mat-icon>verified</mat-icon>
+          <div>
+            <strong>Diretiva <code>*appHasRole="'admin'"</code> liberada</strong>
+            <p>Seu usuário possui permissão administrativa para acessar o Console Admin.</p>
+          </div>
+        </div>
+
+        @if (!auth.hasRole('admin')) {
+          <div class="rbac-box rbac-restricted">
+            <mat-icon>lock</mat-icon>
+            <div>
+              <strong>Perfil sem role <code>admin</code></strong>
+              <p>
+                O bloco <code>*appHasRole="'admin'"</code> está oculto. Clique abaixo para testar o
+                <code>roleGuard</code> bloqueando a rota com HTTP 403.
+              </p>
+            </div>
+          </div>
+        }
+
+        <div class="rbac-actions">
+          <a routerLink="/admin" class="rss-btn rss-btn-secondary">
+            <mat-icon>admin_panel_settings</mat-icon>
+            <span>Testar Rota /admin (RBAC)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">
+            <mat-icon>http</mat-icon>
+            Simulador de Bearer Interceptor
+          </h2>
+          <p class="rss-card-subtitle">
+            Dispara requisições reais via <code>HttpClient</code> com
+            <code>Authorization: Bearer</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="api-actions">
+        <button
+          type="button"
+          class="rss-btn rss-btn-secondary"
+          [disabled]="apiLoading()"
+          (click)="testProfileEndpoint()"
+        >
+          <mat-icon>person_search</mat-icon>
+          <span>GET /api/profile</span>
+        </button>
+
+        <button
+          type="button"
+          class="rss-btn rss-btn-secondary"
+          [disabled]="apiLoading()"
+          (click)="testAdminEndpoint()"
+        >
+          <mat-icon>policy</mat-icon>
+          <span>GET /api/admin/audit</span>
+        </button>
+      </div>
+
+      @if (apiResult(); as result) {
+        <div class="api-result">
+          <div class="api-result-meta">
+            <code>{{ result.endpoint }}</code>
+            <span
+              class="rss-badge"
+              [class.rss-badge-success]="result.ok"
+              [class.rss-badge-danger]="!result.ok"
+            >
+              HTTP {{ result.status }}
+            </span>
+          </div>
+          @if (result.authorizationHeader) {
+            <p class="bearer-preview">
+              Header injetado: <code>{{ result.authorizationHeader.slice(0, 44) }}...</code>
+            </p>
+          }
+          <pre class="rss-code-block">{{ result.payload | json }}</pre>
+        </div>
+      } @else {
+        <p class="empty-hint">
+          Clique em um dos endpoints acima para ver o <code>authBearerInterceptor</code> anexando o
+          JWT automaticamente e validando a role <code>admin</code>.
+        </p>
+      }
+    </section>
+
+    <section class="rss-card">
+      <div class="rss-card-header">
+        <div>
+          <h2 class="rss-card-title">
+            <mat-icon>storage</mat-icon>
+            Estado no &#64;rssbr/state-store
+          </h2>
+          <p class="rss-card-subtitle">
+            Snapshot reativo persistido em <code>localStorage</code> com <code>syncTabs: true</code>
+          </p>
+        </div>
+        <span class="rss-badge rss-badge-info">Signals</span>
+      </div>
+
+      <pre class="rss-code-block">{{ auth.state() | json }}</pre>
+    </section>
+  </div>
+</app-shell>

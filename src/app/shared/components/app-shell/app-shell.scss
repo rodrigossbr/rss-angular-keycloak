@@ -1,0 +1,238 @@
+.shell-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top left, rgba(29, 78, 216, 0.14), transparent 38%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 36%),
+    var(--rss-bg);
+}
+
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: color-mix(in srgb, var(--rss-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rss-border);
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--rss-text);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--rss-info);
+  letter-spacing: 0.04em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.75rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--rss-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rss-text-muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.nav-link:hover {
+  background: var(--rss-surface-elevated);
+  color: var(--rss-text);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--rss-gradient-soft);
+  color: var(--rss-info);
+}
+
+.lock-hint {
+  font-size: 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--rss-warning);
+}
+
+.badge-icon {
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rss-radius-sm);
+  border: 1px solid var(--rss-border);
+  background: var(--rss-surface-elevated);
+  color: var(--rss-text);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--rss-border-strong);
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--rss-border);
+  background: var(--rss-surface-elevated);
+  color: var(--rss-text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--rss-gradient);
+  color: #ffffff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.menu-user-info {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--rss-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.menu-user-info span {
+  color: var(--rss-text-muted);
+}
+
+.menu-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.shell-main {
+  flex: 1;
+  padding: 2rem 1.5rem 2.5rem;
+}
+
+.shell-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.shell-footer {
+  border-top: 1px solid var(--rss-border);
+  background: var(--rss-surface);
+  padding: 1.15rem 1.5rem;
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--rss-text-muted);
+}
+
+.footer-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.footer-version {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--rss-info-bg);
+  color: var(--rss-info);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-left: 0.3rem;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .shell-header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .main-nav {
+    margin-left: 0;
+  }
+
+  .user-label {
+    display: none;
+  }
+}
