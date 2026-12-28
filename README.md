@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/img/logo-keycloak.svg" alt="RSS Angular Keycloak" width="140" />
+  <img src="./public/img/logo-with-name.svg" alt="RSS Angular Keycloak" width="240" />
   <h1>RSS Angular Keycloak</h1>
   <p><strong>Practical demonstration of integrating Angular 21 with Keycloak 26 — Real OAuth2 / OIDC (PKCE S256), Silent SSO, RBAC, Bearer Interceptor &amp; Reactive State with <code>@rssbr/state-store</code></strong></p>
 
@@ -97,7 +97,7 @@ npm start
 
 ## ☁️ Deploying Keycloak 26 to Google Cloud Run + GitHub Pages
 
-1. Provision the GCP project (`rss-angular-keycloak`), Artifact Registry (`rss-apps`), Secret Manager (`rss-angular-keycloak-admin-password`), and Workload Identity Federation (see instructions in [`infra/cloud-run-service.yaml`](./infra/cloud-run-service.yaml)).
+1. Run [`infra/setup-gcp.sh`](./infra/setup-gcp.sh) in Google Cloud Shell (or follow [`infra/cloud-run-service.yaml`](./infra/cloud-run-service.yaml)) to provision the GCP project (`rss-angular-keycloak`), Artifact Registry (`rss-apps`), Secret Manager (`rss-angular-keycloak-admin-password`), and Workload Identity Federation.
 2. Push a tag (e.g. `v1.0.0`) or run `.github/workflows/deploy-keycloak.yml` to build & deploy the optimized Keycloak 26 image to Cloud Run.
 3. Save the generated Cloud Run URL in **GitHub Settings → Secrets and variables → Actions → Variables** as `KEYCLOAK_URL` (or update `src/environments/environment.gh-pages.ts`).
 4. Enable **Settings → Pages → Source: GitHub Actions** — `.github/workflows/deploy-demo.yml` publishes the frontend connected directly to your live Keycloak 26 server.
