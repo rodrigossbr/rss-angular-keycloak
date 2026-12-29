@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/img/logo-with-name.svg" alt="RSS Angular Keycloak" width="240" />
+  <img src="./public/img/logo-with-name.png" alt="RSS Angular Keycloak" width="240" />
   <h1>RSS Angular Keycloak</h1>
   <p><strong>Demonstração prática de integração entre Angular 21 e Keycloak 26 — OAuth2 / OIDC real (PKCE S256), Silent SSO, RBAC, Bearer Interceptor e estado reativo com <code>@rssbr/state-store</code></strong></p>
 
