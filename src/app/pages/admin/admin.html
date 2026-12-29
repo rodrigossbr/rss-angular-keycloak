@@ -1,26 +1,31 @@
 <app-shell>
   <div class="rss-page-header">
     <div>
-      <h1 class="rss-page-title">Console Administrativo (RBAC)</h1>
+      <h1 class="rss-page-title">{{ i18n.t().admin.title }}</h1>
       <p class="rss-page-desc">
-        Área restrita protegida por <code>roleGuard</code> exigindo a role <code>admin</code> no
-        realm <code>RssRealm</code>.
+        {{ i18n.t().admin.descBefore }}<code>roleGuard</code>{{ i18n.t().admin.descMiddle1
+        }}<code>admin</code>{{ i18n.t().admin.descMiddle2 }}<code>RssRealm</code
+        >{{ i18n.t().admin.descAfter }}
       </p>
     </div>
 
     <a routerLink="/dashboard" class="rss-btn rss-btn-secondary">
       <mat-icon>arrow_back</mat-icon>
-      <span>Voltar ao Dashboard</span>
+      <span>{{ i18n.t().admin.backDashboardBtn }}</span>
     </a>
   </div>
 
   <div class="admin-banner">
     <mat-icon>verified_user</mat-icon>
     <div>
-      <strong>Acesso autorizado para {{ auth.fullName() | titleUpperCase }}</strong>
+      <strong
+        >{{ i18n.t().admin.authorizedForPrefix }} {{ auth.fullName() | titleUpperCase }}</strong
+      >
       <p>
-        Sua sessão validou a role <code>admin</code> nos claims JWT e passou pelos guards
-        <code>authGuard</code> e <code>roleGuard</code>.
+        {{ i18n.t().admin.authorizedDescBefore }}<code>admin</code
+        >{{ i18n.t().admin.authorizedDescMiddle1 }}<code>authGuard</code
+        >{{ i18n.t().admin.authorizedDescMiddle2 }}<code>roleGuard</code
+        >{{ i18n.t().admin.authorizedDescAfter }}
       </p>
     </div>
   </div>
@@ -30,17 +35,15 @@
       <div>
         <h2 class="rss-card-title">
           <mat-icon>security</mat-icon>
-          Checklist de Arquitetura de Segurança
+          {{ i18n.t().admin.checklistTitle }}
         </h2>
-        <p class="rss-card-subtitle">
-          Controles OIDC/OAuth2 implementados neste starter enterprise
-        </p>
+        <p class="rss-card-subtitle">{{ i18n.t().admin.checklistSubtitle }}</p>
       </div>
-      <span class="rss-badge rss-badge-success">5 / 5 Ativos</span>
+      <span class="rss-badge rss-badge-success">{{ i18n.t().admin.checklistBadge }}</span>
     </div>
 
     <div class="policy-list">
-      @for (policy of policies; track policy.label) {
+      @for (policy of i18n.t().admin.policies; track policy.label) {
         <div class="policy-item">
           <div>
             <strong>{{ policy.label }}</strong>

@@ -10,6 +10,7 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '@core/auth';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import {
   ApiCallResult,
   ProtectedApiService,
@@ -25,13 +26,24 @@ import { AppShell, HasRoleDirective, TitleCaseCustomPipe } from '@shared/index';
 })
 export class Dashboard implements OnDestroy {
   protected readonly auth = inject(AuthService);
+  protected readonly i18n = inject(I18nService);
   private readonly protectedApi = inject(ProtectedApiService);
 
   protected readonly nowSeconds = signal(Math.floor(Date.now() / 1000));
   protected readonly refreshing = signal(false);
-  protected readonly refreshStatus = signal<string | null>(null);
+  protected readonly refreshStatusKey = signal<'updated' | 'still-valid' | null>(null);
   protected readonly apiLoading = signal(false);
   protected readonly apiResult = signal<ApiCallResult | null>(null);
+
+  protected readonly refreshStatus = computed(() => {
+    const key = this.refreshStatusKey();
+    if (!key) {
+      return null;
+    }
+    return key === 'updated'
+      ? this.i18n.t().dashboard.refreshUpdatedMsg
+      : this.i18n.t().dashboard.refreshStillValidMsg;
+  });
 
   protected readonly remainingSeconds = computed(() => {
     const exp = this.auth.state().tokenExpiresAt;
@@ -62,15 +74,11 @@ export class Dashboard implements OnDestroy {
 
   protected async forceRefresh(): Promise<void> {
     this.refreshing.set(true);
-    this.refreshStatus.set(null);
+    this.refreshStatusKey.set(null);
     try {
       const updated = await this.auth.refreshSession(-1);
       this.nowSeconds.set(Math.floor(Date.now() / 1000));
-      this.refreshStatus.set(
-        updated
-          ? 'Access Token renovado com sucesso e sincronizado no @rssbr/state-store!'
-          : 'Token atual ainda está válido e não precisou ser renovado.',
-      );
+      this.refreshStatusKey.set(updated ? 'updated' : 'still-valid');
     } finally {
       this.refreshing.set(false);
     }

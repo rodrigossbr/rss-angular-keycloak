@@ -3,20 +3,19 @@
     <div class="forbidden-icon">
       <mat-icon>gpp_bad</mat-icon>
     </div>
-    <span class="rss-badge rss-badge-danger">HTTP 403 &bull; Acesso Negado</span>
-    <h1 class="forbidden-title">Permissão Insuficiente (RBAC)</h1>
+    <span class="rss-badge rss-badge-danger">{{ i18n.t().forbidden.badge }}</span>
+    <h1 class="forbidden-title">{{ i18n.t().forbidden.title }}</h1>
     <p class="forbidden-desc">
-      O <code>roleGuard</code> bloqueou o acesso a esta rota porque seu perfil atual não possui a(s)
-      role(s) exigida(s).
+      {{ i18n.t().forbidden.descBefore }}<code>roleGuard</code>{{ i18n.t().forbidden.descAfter }}
     </p>
 
     <div class="roles-comparison">
       <div class="role-box">
-        <span class="role-label">Role exigida pela rota</span>
+        <span class="role-label">{{ i18n.t().forbidden.requiredRoleLabel }}</span>
         <span class="rss-badge rss-badge-danger">{{ requiredRoles }}</span>
       </div>
       <div class="role-box">
-        <span class="role-label">Suas roles atuais</span>
+        <span class="role-label">{{ i18n.t().forbidden.currentRolesLabel }}</span>
         <div class="current-roles">
           @for (role of auth.roles(); track role) {
             <span class="rss-badge rss-badge-info">{{ role }}</span>
@@ -28,11 +27,11 @@
     <div class="forbidden-actions">
       <a routerLink="/dashboard" class="rss-btn rss-btn-secondary">
         <mat-icon>arrow_back</mat-icon>
-        <span>Voltar ao Dashboard</span>
+        <span>{{ i18n.t().forbidden.backDashboardBtn }}</span>
       </a>
       <button type="button" class="rss-btn rss-btn-primary" (click)="switchAccount()">
         <mat-icon>switch_account</mat-icon>
-        <span>Trocar Conta no Keycloak</span>
+        <span>{{ i18n.t().forbidden.switchAccountBtn }}</span>
       </button>
     </div>
   </section>

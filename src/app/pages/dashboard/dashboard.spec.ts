@@ -8,6 +8,7 @@ import {
   MockKeycloakInstance,
   provideMockKeycloak,
 } from '@core/auth/testing/keycloak-test.mock';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { environment } from '@env/environment';
 import { vi } from 'vitest';
 import { Dashboard } from './dashboard';
@@ -32,6 +33,7 @@ describe('Dashboard', () => {
         provideHttpClientTesting(),
       ],
     }).compileComponents();
+    TestBed.inject(I18nService).setLang('pt');
     httpTesting = TestBed.inject(HttpTestingController);
   });
 

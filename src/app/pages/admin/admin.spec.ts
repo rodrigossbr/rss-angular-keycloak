@@ -6,6 +6,7 @@ import {
   MockKeycloakInstance,
   provideMockKeycloak,
 } from '@core/auth/testing/keycloak-test.mock';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { Admin } from './admin';
 
 describe('Admin', () => {
@@ -18,6 +19,7 @@ describe('Admin', () => {
       imports: [Admin],
       providers: [provideRouter([]), provideMockKeycloak(keycloak)],
     }).compileComponents();
+    TestBed.inject(I18nService).setLang('pt');
   });
 
   afterEach(() => {

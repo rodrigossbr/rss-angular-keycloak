@@ -5,6 +5,7 @@ import {
   MockKeycloakInstance,
   provideMockKeycloak,
 } from '@core/auth/testing/keycloak-test.mock';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { Login } from './login';
 
 describe('Login', () => {
@@ -17,19 +18,29 @@ describe('Login', () => {
       imports: [Login],
       providers: [provideRouter([]), provideMockKeycloak(keycloak)],
     }).compileComponents();
+    TestBed.inject(I18nService).setLang('pt');
   });
 
   afterEach(() => {
     localStorage.clear();
   });
 
-  it('should redirect to Keycloak login and display error banner on connection failure', async () => {
+  it('should redirect to Keycloak login, toggle language, and display error banner on connection failure', async () => {
     const fixture = TestBed.createComponent(Login);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('RSS Angular Keycloak');
     expect(el.textContent).toContain('RssRealm');
+
+    const langBtn = el.querySelector<HTMLButtonElement>('.lang-btn');
+    langBtn?.click();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Sign in with Keycloak');
+
+    langBtn?.click();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Login com Keycloak');
 
     const submitBtn = el.querySelector<HTMLButtonElement>('.login-submit');
     submitBtn?.click();

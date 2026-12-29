@@ -2,6 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '@core/auth';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { AppShell } from '@shared/index';
 
 interface JwtParts {
@@ -19,6 +20,7 @@ interface JwtParts {
 })
 export class TokenInspector {
   protected readonly auth = inject(AuthService);
+  protected readonly i18n = inject(I18nService);
 
   protected readonly copied = signal(false);
   protected readonly refreshing = signal(false);

@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { authBearerInterceptor, AuthService } from '@core/auth';
+import { I18nService } from '@core/services/i18n/i18n.service';
 import { environment } from '@env/environment';
 import {
   AutoRefreshTokenService,
@@ -44,6 +45,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideAppInitializer(() => {
+      inject(I18nService);
       inject(AuthService).syncUser();
     }),
   ],

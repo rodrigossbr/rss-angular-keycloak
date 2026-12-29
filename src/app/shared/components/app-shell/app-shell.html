@@ -15,18 +15,18 @@
         </div>
       </a>
 
-      <nav class="main-nav" aria-label="Navegação principal">
+      <nav class="main-nav" [attr.aria-label]="i18n.t().shell.mainNavAria">
         <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
           <mat-icon>space_dashboard</mat-icon>
-          <span>Dashboard</span>
+          <span>{{ i18n.t().shell.navDashboard }}</span>
         </a>
         <a routerLink="/tokens" routerLinkActive="active" class="nav-link">
           <mat-icon>vpn_key</mat-icon>
-          <span>Token JWT</span>
+          <span>{{ i18n.t().shell.navTokens }}</span>
         </a>
         <a routerLink="/admin" routerLinkActive="active" class="nav-link">
           <mat-icon>admin_panel_settings</mat-icon>
-          <span>Admin</span>
+          <span>{{ i18n.t().shell.navAdmin }}</span>
           @if (!auth.hasRole('admin')) {
             <mat-icon class="lock-hint" aria-hidden="true">lock</mat-icon>
           }
@@ -42,12 +42,24 @@
 
       <button
         type="button"
+        class="lang-btn"
+        (click)="i18n.toggleLang()"
+        [attr.aria-label]="i18n.t().langToggleAria"
+        [title]="i18n.t().langToggleTitle"
+      >
+        <span [class.lang-active]="i18n.isPt()">PT</span>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <span [class.lang-active]="!i18n.isPt()">EN</span>
+      </button>
+
+      <button
+        type="button"
         class="icon-btn"
         (click)="theme.toggleTheme()"
         [attr.aria-label]="
-          theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'
+          theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark
         "
-        [title]="theme.isDark() ? 'Alternar para tema claro' : 'Alternar para tema escuro'"
+        [title]="theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark"
       >
         <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
@@ -56,7 +68,7 @@
         type="button"
         class="user-pill"
         [matMenuTriggerFor]="userMenu"
-        aria-label="Menu da conta"
+        [attr.aria-label]="i18n.t().shell.accountMenuAria"
       >
         <span class="user-avatar">
           {{ auth.fullName().charAt(0).toUpperCase() }}
@@ -78,7 +90,7 @@
 
         <button type="button" mat-menu-item (click)="logout()">
           <mat-icon>logout</mat-icon>
-          <span>Sair / Trocar Conta (Keycloak)</span>
+          <span>{{ i18n.t().shell.logoutAction }}</span>
         </button>
       </mat-menu>
     </div>
@@ -95,9 +107,12 @@
       <div class="footer-copy">
         <span>
           &copy; {{ currentYear }} <strong>RSS Angular Keycloak</strong>
-          <span class="footer-version">v{{ appVersion }}</span> &bull; Todos os direitos reservados.
+          <span class="footer-version">v{{ appVersion }}</span> &bull;
+          {{ i18n.t().shell.allRightsReserved }}
         </span>
-        <span>Desenvolvido por <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS</span>
+        <span>
+          {{ i18n.t().shell.developedBy }} <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
+        </span>
       </div>
       <div class="footer-links">
         <a

@@ -25,6 +25,43 @@
   height: 15px;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-btn {
+  height: 38px;
+  padding: 0 0.65rem;
+  border-radius: var(--rss-radius-sm);
+  border: 1px solid var(--rss-border);
+  background: var(--rss-surface);
+  color: var(--rss-text-muted);
+  font-family: var(--rss-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+.lang-btn:hover {
+  border-color: var(--rss-border-strong);
+  color: var(--rss-info);
+}
+
+.lang-sep {
+  opacity: 0.35;
+}
+
+.lang-active {
+  color: var(--rss-info);
+}
+
 .theme-btn {
   width: 38px;
   height: 38px;

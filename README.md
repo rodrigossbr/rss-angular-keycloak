@@ -5,7 +5,7 @@
 
   <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
-  [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-keycloak/)
+  [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-angular-keycloak/?lang=en)
   [![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=flat-square&logo=angular&logoColor=white)](https://angular.dev/)
   [![Keycloak](https://img.shields.io/badge/Keycloak-26-000000?style=flat-square&logo=keycloak&logoColor=white)](https://www.keycloak.org/)
   [![Cloud Run](https://img.shields.io/badge/Google%20Cloud%20Run-Free%20Tier-4285F4?style=flat-square&logo=googlecloud&logoColor=white)](https://cloud.google.com/run)
@@ -17,7 +17,7 @@
 ---
 
 > [!IMPORTANT]
-> **About this project:** This repository is a **real-world demonstration and reference architecture of integrating Angular with Keycloak** (OAuth2 / OpenID Connect). Both the local Docker environment and the [Live Demo on GitHub Pages](https://rodrigossbr.github.io/rss-angular-keycloak/) authenticate against a **real Keycloak 26 server** (deployed on Google Cloud Run), redirecting users to Keycloak's official login screen and issuing real RS256-signed JWTs.
+> **About this project:** This repository is a **real-world demonstration and reference architecture of integrating Angular with Keycloak** (OAuth2 / OpenID Connect). Both the local Docker environment and the [Live Demo on GitHub Pages](https://rodrigossbr.github.io/rss-angular-keycloak/?lang=en) authenticate against a **real Keycloak 26 server** (deployed on Google Cloud Run), redirecting users to Keycloak's official login screen and issuing real RS256-signed JWTs.
 
 ---
 

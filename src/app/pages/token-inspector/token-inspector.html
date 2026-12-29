@@ -1,17 +1,14 @@
 <app-shell>
   <div class="rss-page-header">
     <div>
-      <h1 class="rss-page-title">Inspetor de Token JWT (OIDC)</h1>
-      <p class="rss-page-desc">
-        Visualize a estrutura completa do Access Token (Header, Payload e Assinatura) e os claims
-        utilizados para autorização no frontend.
-      </p>
+      <h1 class="rss-page-title">{{ i18n.t().tokens.title }}</h1>
+      <p class="rss-page-desc">{{ i18n.t().tokens.desc }}</p>
     </div>
 
     <div class="token-actions">
       <button type="button" class="rss-btn rss-btn-secondary" (click)="copyToken()">
         <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
-        <span>{{ copied() ? 'Token Copiado!' : 'Copiar JWT' }}</span>
+        <span>{{ copied() ? i18n.t().tokens.copiedBtn : i18n.t().tokens.copyBtn }}</span>
       </button>
       <button
         type="button"
@@ -20,7 +17,9 @@
         (click)="refreshToken()"
       >
         <mat-icon>autorenew</mat-icon>
-        <span>{{ refreshing() ? 'Renovando...' : 'Gerar Novo Token' }}</span>
+        <span>{{
+          refreshing() ? i18n.t().tokens.refreshingBtn : i18n.t().tokens.newTokenBtn
+        }}</span>
       </button>
     </div>
   </div>
@@ -31,11 +30,9 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>code</mat-icon>
-            Access Token Codificado (Base64URL)
+            {{ i18n.t().tokens.encodedTitle }}
           </h2>
-          <p class="rss-card-subtitle">
-            Segmentos destacados: Header &bull; Payload &bull; Signature
-          </p>
+          <p class="rss-card-subtitle">{{ i18n.t().tokens.encodedSubtitle }}</p>
         </div>
         <span class="rss-badge rss-badge-info">RS256</span>
       </div>
@@ -59,10 +56,12 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>data_object</mat-icon>
-            Claims Decodificados
+            {{ i18n.t().tokens.decodedTitle }}
           </h2>
           <p class="rss-card-subtitle">
-            Payload utilizado por <code>AuthService</code> e <code>roleGuard</code>
+            {{ i18n.t().tokens.decodedSubtitleBefore }}<code>AuthService</code
+            >{{ i18n.t().tokens.decodedSubtitleMiddle }}<code>roleGuard</code
+            >{{ i18n.t().tokens.decodedSubtitleAfter }}
           </p>
         </div>
         <span class="rss-badge rss-badge-success">OIDC Claims</span>

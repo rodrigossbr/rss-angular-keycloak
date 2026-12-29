@@ -1,17 +1,17 @@
 <app-shell>
   <div class="rss-page-header">
     <div>
-      <h1 class="rss-page-title">Dashboard de Sessão OIDC</h1>
+      <h1 class="rss-page-title">{{ i18n.t().dashboard.title }}</h1>
       <p class="rss-page-desc">
-        Sessão ativa hidratada via JWT Claims e sincronizada entre abas com
-        <code>&#64;rssbr/state-store</code>.
+        {{ i18n.t().dashboard.descBefore }}<code>&#64;rssbr/state-store</code
+        >{{ i18n.t().dashboard.descAfter }}
       </p>
     </div>
 
     <div class="header-actions">
       <a routerLink="/tokens" class="rss-btn rss-btn-secondary">
         <mat-icon>vpn_key</mat-icon>
-        <span>Inspecionar JWT</span>
+        <span>{{ i18n.t().dashboard.inspectJwtBtn }}</span>
       </a>
       <button
         type="button"
@@ -20,7 +20,9 @@
         (click)="forceRefresh()"
       >
         <mat-icon>autorenew</mat-icon>
-        <span>{{ refreshing() ? 'Renovando...' : 'Renovar Token' }}</span>
+        <span>{{
+          refreshing() ? i18n.t().dashboard.refreshingBtn : i18n.t().dashboard.refreshTokenBtn
+        }}</span>
       </button>
     </div>
   </div>
@@ -38,26 +40,26 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>badge</mat-icon>
-            Identidade Autenticada
+            {{ i18n.t().dashboard.identityTitle }}
           </h2>
-          <p class="rss-card-subtitle">Extraída diretamente dos claims do JWT do Keycloak</p>
+          <p class="rss-card-subtitle">{{ i18n.t().dashboard.identitySubtitle }}</p>
         </div>
-        <span class="rss-badge rss-badge-success">Autenticado</span>
+        <span class="rss-badge rss-badge-success">{{ i18n.t().dashboard.authenticatedBadge }}</span>
       </div>
 
       <dl class="identity-list">
         <div class="identity-item">
-          <dt>Nome Formatado</dt>
+          <dt>{{ i18n.t().dashboard.formattedName }}</dt>
           <dd>{{ auth.fullName() | titleUpperCase }}</dd>
         </div>
         <div class="identity-item">
-          <dt>Username</dt>
+          <dt>{{ i18n.t().dashboard.username }}</dt>
           <dd>
             <code>{{ auth.state().username || '—' }}</code>
           </dd>
         </div>
         <div class="identity-item">
-          <dt>E-mail</dt>
+          <dt>{{ i18n.t().dashboard.email }}</dt>
           <dd>{{ auth.state().email || '—' }}</dd>
         </div>
         <div class="identity-item">
@@ -67,7 +69,7 @@
           </dd>
         </div>
         <div class="identity-item">
-          <dt>Roles do Realm</dt>
+          <dt>{{ i18n.t().dashboard.realmRoles }}</dt>
           <dd class="roles-row">
             @for (role of auth.roles(); track role) {
               <span
@@ -90,9 +92,9 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>timer</mat-icon>
-            Ciclo de Vida do Token &amp; RBAC
+            {{ i18n.t().dashboard.tokenLifecycleTitle }}
           </h2>
-          <p class="rss-card-subtitle">Validade do Access Token e controle de acesso por role</p>
+          <p class="rss-card-subtitle">{{ i18n.t().dashboard.tokenLifecycleSubtitle }}</p>
         </div>
         <span class="countdown-pill">{{ formattedCountdown() }}</span>
       </div>
@@ -101,8 +103,11 @@
         <div *appHasRole="'admin'" class="rbac-box rbac-allowed">
           <mat-icon>verified</mat-icon>
           <div>
-            <strong>Diretiva <code>*appHasRole="'admin'"</code> liberada</strong>
-            <p>Seu usuário possui permissão administrativa para acessar o Console Admin.</p>
+            <strong>
+              {{ i18n.t().dashboard.hasRoleAllowedBefore }}<code>*appHasRole="'admin'"</code
+              >{{ i18n.t().dashboard.hasRoleAllowedAfter }}
+            </strong>
+            <p>{{ i18n.t().dashboard.hasRoleAllowedDesc }}</p>
           </div>
         </div>
 
@@ -110,10 +115,11 @@
           <div class="rbac-box rbac-restricted">
             <mat-icon>lock</mat-icon>
             <div>
-              <strong>Perfil sem role <code>admin</code></strong>
+              <strong>{{ i18n.t().dashboard.noAdminTitleBefore }}<code>admin</code></strong>
               <p>
-                O bloco <code>*appHasRole="'admin'"</code> está oculto. Clique abaixo para testar o
-                <code>roleGuard</code> bloqueando a rota com HTTP 403.
+                {{ i18n.t().dashboard.noAdminDescBefore }}<code>*appHasRole="'admin'"</code
+                >{{ i18n.t().dashboard.noAdminDescMiddle }}<code>roleGuard</code
+                >{{ i18n.t().dashboard.noAdminDescAfter }}
               </p>
             </div>
           </div>
@@ -122,7 +128,7 @@
         <div class="rbac-actions">
           <a routerLink="/admin" class="rss-btn rss-btn-secondary">
             <mat-icon>admin_panel_settings</mat-icon>
-            <span>Testar Rota /admin (RBAC)</span>
+            <span>{{ i18n.t().dashboard.testAdminRouteBtn }}</span>
           </a>
         </div>
       </div>
@@ -133,11 +139,12 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>http</mat-icon>
-            Endpoints OIDC Reais (Bearer Interceptor)
+            {{ i18n.t().dashboard.endpointsTitle }}
           </h2>
           <p class="rss-card-subtitle">
-            Requisições HTTP reais para o Keycloak com <code>Authorization: Bearer</code> via
-            <code>HttpClient</code>
+            {{ i18n.t().dashboard.endpointsSubtitleBefore }}<code>Authorization: Bearer</code
+            >{{ i18n.t().dashboard.endpointsSubtitleMiddle }}<code>HttpClient</code
+            >{{ i18n.t().dashboard.endpointsSubtitleAfter }}
           </p>
         </div>
       </div>
@@ -178,7 +185,8 @@
           </div>
           @if (result.bearerAttached) {
             <p class="bearer-preview">
-              Header injetado pelo <code>authBearerInterceptor</code>:
+              {{ i18n.t().dashboard.bearerInjectedBefore }}<code>authBearerInterceptor</code
+              >{{ i18n.t().dashboard.bearerInjectedAfter }}
               <code>Authorization: Bearer &lt;jwt&gt;</code>
             </p>
           }
@@ -186,8 +194,9 @@
         </div>
       } @else {
         <p class="empty-hint">
-          Clique em um dos endpoints acima para consultar diretamente o servidor
-          <strong>Keycloak 26</strong> com o JWT anexado pelo <code>authBearerInterceptor</code>.
+          {{ i18n.t().dashboard.endpointsHintBefore }}<strong>Keycloak 26</strong
+          >{{ i18n.t().dashboard.endpointsHintMiddle }}<code>authBearerInterceptor</code
+          >{{ i18n.t().dashboard.endpointsHintAfter }}
         </p>
       }
     </section>
@@ -197,10 +206,12 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>storage</mat-icon>
-            Estado no &#64;rssbr/state-store
+            {{ i18n.t().dashboard.storeTitlePrefix }} &#64;rssbr/state-store
           </h2>
           <p class="rss-card-subtitle">
-            Snapshot reativo persistido em <code>localStorage</code> com <code>syncTabs: true</code>
+            {{ i18n.t().dashboard.storeSubtitleBefore }}<code>localStorage</code
+            >{{ i18n.t().dashboard.storeSubtitleMiddle }}<code>syncTabs: true</code
+            >{{ i18n.t().dashboard.storeSubtitleAfter }}
           </p>
         </div>
         <span class="rss-badge rss-badge-info">Signals</span>
