@@ -3,13 +3,13 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@core/auth';
-import { I18nService } from '@core/services/i18n/i18n.service';
 import { ThemeService } from '@core/services/theme/theme.service';
 import { environment } from '@env/environment';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 
 @Component({
   selector: 'app-login',
-  imports: [NgOptimizedImage, MatIconModule],
+  imports: [NgOptimizedImage, MatIconModule, RssI18nTranslatePipe],
   templateUrl: './login.html',
   styleUrl: './login.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,7 +17,7 @@ import { environment } from '@env/environment';
 export class Login {
   protected readonly auth = inject(AuthService);
   protected readonly theme = inject(ThemeService);
-  protected readonly i18n = inject(I18nService);
+  protected readonly i18n = inject(RssI18nTranslateService);
   private readonly route = inject(ActivatedRoute);
 
   protected readonly loading = signal(false);

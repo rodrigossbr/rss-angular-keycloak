@@ -9,21 +9,21 @@
         type="button"
         class="lang-btn"
         (click)="i18n.toggleLang()"
-        [attr.aria-label]="i18n.t().langToggleAria"
-        [title]="i18n.t().langToggleTitle"
+        [attr.aria-label]="'langToggleAria' | i18nTranslate"
+        [title]="'langToggleTitle' | i18nTranslate"
       >
-        <span [class.lang-active]="i18n.isPt()">PT</span>
+        <span [class.lang-active]="i18n.lang() === 'pt'">PT</span>
         <span class="lang-sep" aria-hidden="true">|</span>
-        <span [class.lang-active]="!i18n.isPt()">EN</span>
+        <span [class.lang-active]="i18n.lang() !== 'pt'">EN</span>
       </button>
       <button
         type="button"
         class="theme-btn"
         (click)="theme.toggleTheme()"
         [attr.aria-label]="
-          theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark
+          (theme.isDark() ? 'shell.themeToLight' : 'shell.themeToDark') | i18nTranslate
         "
-        [title]="theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark"
+        [title]="(theme.isDark() ? 'shell.themeToLight' : 'shell.themeToDark') | i18nTranslate"
       >
         <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
@@ -41,9 +41,9 @@
       />
       <h1 class="rss-page-title">RSS Angular Keycloak</h1>
       <p class="login-subtitle">
-        {{ i18n.t().login.subtitleBefore }}<strong>Keycloak 26</strong
-        >{{ i18n.t().login.subtitleMiddle }}<code>&#64;rssbr/state-store</code
-        >{{ i18n.t().login.subtitleAfter }}
+        {{ 'login.subtitleBefore' | i18nTranslate }}<strong>Keycloak 26</strong
+        >{{ 'login.subtitleMiddle' | i18nTranslate }}<code>&#64;rssbr/state-store</code
+        >{{ 'login.subtitleAfter' | i18nTranslate }}
       </p>
     </div>
 
@@ -57,9 +57,7 @@
     @if (loginFailed()) {
       <div class="error-banner" role="alert">
         <mat-icon>error_outline</mat-icon>
-        <span
-          >{{ i18n.t().login.errorBefore }}{{ keycloakUrl }}{{ i18n.t().login.errorAfter }}</span
-        >
+        <span>{{ 'login.error' | i18nTranslate: { url: keycloakUrl } }}</span>
       </div>
     }
 
@@ -71,31 +69,35 @@
         (click)="login()"
       >
         <mat-icon>login</mat-icon>
-        <span>{{ loading() ? i18n.t().login.redirectingBtn : i18n.t().login.loginBtn }}</span>
+        <span>{{ (loading() ? 'login.redirectingBtn' : 'login.loginBtn') | i18nTranslate }}</span>
       </button>
 
       <div class="credentials-box">
         <div class="cred-header">
           <strong>
-            {{ i18n.t().login.credentialsTitlePrefix }} (<code>{{ realmName }}</code
+            {{ 'login.credentialsTitlePrefix' | i18nTranslate }} (<code>{{ realmName }}</code
             >)
           </strong>
-          <span class="cred-hint">{{ i18n.t().login.credentialsHint }}</span>
+          <span class="cred-hint">{{ 'login.credentialsHint' | i18nTranslate }}</span>
         </div>
         <div class="cred-row">
-          <span>{{ i18n.t().login.adminLabel }} <code>admin</code> / <code>123456</code></span>
+          <span
+            >{{ 'login.adminLabel' | i18nTranslate }} <code>admin</code> / <code>123456</code></span
+          >
           <span class="rss-badge rss-badge-success">admin, user</span>
         </div>
         <div class="cred-row">
-          <span>{{ i18n.t().login.userLabel }} <code>user</code> / <code>123456</code></span>
-          <span class="rss-badge rss-badge-info">{{ i18n.t().login.userRoleHint }}</span>
+          <span
+            >{{ 'login.userLabel' | i18nTranslate }} <code>user</code> / <code>123456</code></span
+          >
+          <span class="rss-badge rss-badge-info">{{ 'login.userRoleHint' | i18nTranslate }}</span>
         </div>
       </div>
 
       @if (isProduction) {
         <p class="cloud-run-note">
           <mat-icon class="mini-icon">cloud</mat-icon>
-          {{ i18n.t().login.cloudRunNote }}
+          {{ 'login.cloudRunNote' | i18nTranslate }}
         </p>
       }
     </div>
@@ -103,7 +105,7 @@
     <div class="login-footer">
       <span>RSS Dev &bull; v{{ appVersion }}</span>
       <a href="https://github.com/rodrigossbr/rss-angular-keycloak" target="_blank" rel="noopener">
-        {{ i18n.t().login.viewCodeGithub }}
+        {{ 'login.viewCodeGithub' | i18nTranslate }}
       </a>
     </div>
   </section>

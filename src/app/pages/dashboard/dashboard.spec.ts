@@ -8,8 +8,9 @@ import {
   MockKeycloakInstance,
   provideMockKeycloak,
 } from '@core/auth/testing/keycloak-test.mock';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { KEYCLOAK_I18N_CONFIG } from '@core/services/i18n/keycloak-i18n.config';
 import { environment } from '@env/environment';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { vi } from 'vitest';
 import { Dashboard } from './dashboard';
 
@@ -29,11 +30,12 @@ describe('Dashboard', () => {
       providers: [
         provideRouter([]),
         provideMockKeycloak(keycloak),
+        provideRssI18nTranslate(KEYCLOAK_I18N_CONFIG),
         provideHttpClient(withInterceptors([authBearerInterceptor])),
         provideHttpClientTesting(),
       ],
     }).compileComponents();
-    TestBed.inject(I18nService).setLang('pt');
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
     httpTesting = TestBed.inject(HttpTestingController);
   });
 

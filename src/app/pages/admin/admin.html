@@ -1,17 +1,18 @@
 <app-shell>
   <div class="rss-page-header">
     <div>
-      <h1 class="rss-page-title">{{ i18n.t().admin.title }}</h1>
+      <h1 class="rss-page-title">{{ 'admin.title' | i18nTranslate }}</h1>
       <p class="rss-page-desc">
-        {{ i18n.t().admin.descBefore }}<code>roleGuard</code>{{ i18n.t().admin.descMiddle1
-        }}<code>admin</code>{{ i18n.t().admin.descMiddle2 }}<code>RssRealm</code
-        >{{ i18n.t().admin.descAfter }}
+        {{ 'admin.descBefore' | i18nTranslate }}<code>roleGuard</code
+        >{{ 'admin.descMiddle1' | i18nTranslate }}<code>admin</code
+        >{{ 'admin.descMiddle2' | i18nTranslate }}<code>RssRealm</code
+        >{{ 'admin.descAfter' | i18nTranslate }}
       </p>
     </div>
 
     <a routerLink="/dashboard" class="rss-btn rss-btn-secondary">
       <mat-icon>arrow_back</mat-icon>
-      <span>{{ i18n.t().admin.backDashboardBtn }}</span>
+      <span>{{ 'admin.backDashboardBtn' | i18nTranslate }}</span>
     </a>
   </div>
 
@@ -19,13 +20,14 @@
     <mat-icon>verified_user</mat-icon>
     <div>
       <strong
-        >{{ i18n.t().admin.authorizedForPrefix }} {{ auth.fullName() | titleUpperCase }}</strong
+        >{{ 'admin.authorizedForPrefix' | i18nTranslate }}
+        {{ auth.fullName() | titleUpperCase }}</strong
       >
       <p>
-        {{ i18n.t().admin.authorizedDescBefore }}<code>admin</code
-        >{{ i18n.t().admin.authorizedDescMiddle1 }}<code>authGuard</code
-        >{{ i18n.t().admin.authorizedDescMiddle2 }}<code>roleGuard</code
-        >{{ i18n.t().admin.authorizedDescAfter }}
+        {{ 'admin.authorizedDescBefore' | i18nTranslate }}<code>admin</code
+        >{{ 'admin.authorizedDescMiddle1' | i18nTranslate }}<code>authGuard</code
+        >{{ 'admin.authorizedDescMiddle2' | i18nTranslate }}<code>roleGuard</code
+        >{{ 'admin.authorizedDescAfter' | i18nTranslate }}
       </p>
     </div>
   </div>
@@ -35,21 +37,21 @@
       <div>
         <h2 class="rss-card-title">
           <mat-icon>security</mat-icon>
-          {{ i18n.t().admin.checklistTitle }}
+          {{ 'admin.checklistTitle' | i18nTranslate }}
         </h2>
-        <p class="rss-card-subtitle">{{ i18n.t().admin.checklistSubtitle }}</p>
+        <p class="rss-card-subtitle">{{ 'admin.checklistSubtitle' | i18nTranslate }}</p>
       </div>
-      <span class="rss-badge rss-badge-success">{{ i18n.t().admin.checklistBadge }}</span>
+      <span class="rss-badge rss-badge-success">{{ 'admin.checklistBadge' | i18nTranslate }}</span>
     </div>
 
     <div class="policy-list">
-      @for (policy of i18n.t().admin.policies; track policy.label) {
+      @for (policy of policyKeys; track policy.id) {
         <div class="policy-item">
           <div>
-            <strong>{{ policy.label }}</strong>
-            <p>{{ policy.detail }}</p>
+            <strong>{{ policy.labelKey | i18nTranslate }}</strong>
+            <p>{{ policy.detailKey | i18nTranslate }}</p>
           </div>
-          <span class="rss-badge rss-badge-success">{{ policy.status }}</span>
+          <span class="rss-badge rss-badge-success">{{ policy.statusKey | i18nTranslate }}</span>
         </div>
       }
     </div>

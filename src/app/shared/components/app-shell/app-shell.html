@@ -15,18 +15,18 @@
         </div>
       </a>
 
-      <nav class="main-nav" [attr.aria-label]="i18n.t().shell.mainNavAria">
+      <nav class="main-nav" [attr.aria-label]="'shell.mainNavAria' | i18nTranslate">
         <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
           <mat-icon>space_dashboard</mat-icon>
-          <span>{{ i18n.t().shell.navDashboard }}</span>
+          <span>{{ 'shell.navDashboard' | i18nTranslate }}</span>
         </a>
         <a routerLink="/tokens" routerLinkActive="active" class="nav-link">
           <mat-icon>vpn_key</mat-icon>
-          <span>{{ i18n.t().shell.navTokens }}</span>
+          <span>{{ 'shell.navTokens' | i18nTranslate }}</span>
         </a>
         <a routerLink="/admin" routerLinkActive="active" class="nav-link">
           <mat-icon>admin_panel_settings</mat-icon>
-          <span>{{ i18n.t().shell.navAdmin }}</span>
+          <span>{{ 'shell.navAdmin' | i18nTranslate }}</span>
           @if (!auth.hasRole('admin')) {
             <mat-icon class="lock-hint" aria-hidden="true">lock</mat-icon>
           }
@@ -44,12 +44,12 @@
         type="button"
         class="lang-btn"
         (click)="i18n.toggleLang()"
-        [attr.aria-label]="i18n.t().langToggleAria"
-        [title]="i18n.t().langToggleTitle"
+        [attr.aria-label]="'langToggleAria' | i18nTranslate"
+        [title]="'langToggleTitle' | i18nTranslate"
       >
-        <span [class.lang-active]="i18n.isPt()">PT</span>
+        <span [class.lang-active]="i18n.lang() === 'pt'">PT</span>
         <span class="lang-sep" aria-hidden="true">|</span>
-        <span [class.lang-active]="!i18n.isPt()">EN</span>
+        <span [class.lang-active]="i18n.lang() !== 'pt'">EN</span>
       </button>
 
       <button
@@ -57,9 +57,9 @@
         class="icon-btn"
         (click)="theme.toggleTheme()"
         [attr.aria-label]="
-          theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark
+          (theme.isDark() ? 'shell.themeToLight' : 'shell.themeToDark') | i18nTranslate
         "
-        [title]="theme.isDark() ? i18n.t().shell.themeToLight : i18n.t().shell.themeToDark"
+        [title]="(theme.isDark() ? 'shell.themeToLight' : 'shell.themeToDark') | i18nTranslate"
       >
         <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
@@ -68,7 +68,7 @@
         type="button"
         class="user-pill"
         [matMenuTriggerFor]="userMenu"
-        [attr.aria-label]="i18n.t().shell.accountMenuAria"
+        [attr.aria-label]="'shell.accountMenuAria' | i18nTranslate"
       >
         <span class="user-avatar">
           {{ auth.fullName().charAt(0).toUpperCase() }}
@@ -90,7 +90,7 @@
 
         <button type="button" mat-menu-item (click)="logout()">
           <mat-icon>logout</mat-icon>
-          <span>{{ i18n.t().shell.logoutAction }}</span>
+          <span>{{ 'shell.logoutAction' | i18nTranslate }}</span>
         </button>
       </mat-menu>
     </div>
@@ -108,10 +108,11 @@
         <span>
           &copy; {{ currentYear }} <strong>RSS Angular Keycloak</strong>
           <span class="footer-version">v{{ appVersion }}</span> &bull;
-          {{ i18n.t().shell.allRightsReserved }}
+          {{ 'shell.allRightsReserved' | i18nTranslate }}
         </span>
         <span>
-          {{ i18n.t().shell.developedBy }} <strong>Rodrigo S. Santos</strong> &bull; Imbé, RS
+          {{ 'shell.developedBy' | i18nTranslate }} <strong>Rodrigo S. Santos</strong> &bull; Imbé,
+          RS
         </span>
       </div>
       <div class="footer-links">

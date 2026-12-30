@@ -6,6 +6,8 @@ import {
   MockKeycloakInstance,
   provideMockKeycloak,
 } from '@core/auth/testing/keycloak-test.mock';
+import { KEYCLOAK_I18N_CONFIG } from '@core/services/i18n/keycloak-i18n.config';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { Forbidden } from './forbidden';
 
 describe('Forbidden', () => {
@@ -16,8 +18,13 @@ describe('Forbidden', () => {
     keycloak = createMockKeycloak();
     await TestBed.configureTestingModule({
       imports: [Forbidden],
-      providers: [provideRouter([]), provideMockKeycloak(keycloak)],
+      providers: [
+        provideRouter([]),
+        provideMockKeycloak(keycloak),
+        provideRssI18nTranslate(KEYCLOAK_I18N_CONFIG),
+      ],
     }).compileComponents();
+    await TestBed.inject(RssI18nTranslateService).setLang('pt');
   });
 
   afterEach(() => {

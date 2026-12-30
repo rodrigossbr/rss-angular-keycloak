@@ -2,7 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '@core/auth';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { RssI18nTranslatePipe } from '@rssbr/i18n-translate';
 import { AppShell } from '@shared/index';
 
 interface JwtParts {
@@ -13,14 +13,13 @@ interface JwtParts {
 
 @Component({
   selector: 'app-token-inspector',
-  imports: [JsonPipe, MatIconModule, AppShell],
+  imports: [JsonPipe, MatIconModule, RssI18nTranslatePipe, AppShell],
   templateUrl: './token-inspector.html',
   styleUrl: './token-inspector.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TokenInspector {
   protected readonly auth = inject(AuthService);
-  protected readonly i18n = inject(I18nService);
 
   protected readonly copied = signal(false);
   protected readonly refreshing = signal(false);

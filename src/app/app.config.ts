@@ -8,8 +8,9 @@ import {
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { authBearerInterceptor, AuthService } from '@core/auth';
-import { I18nService } from '@core/services/i18n/i18n.service';
+import { KEYCLOAK_I18N_CONFIG } from '@core/services/i18n/keycloak-i18n.config';
 import { environment } from '@env/environment';
+import { provideRssI18nTranslate, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import {
   AutoRefreshTokenService,
   provideKeycloak,
@@ -43,9 +44,10 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(withInterceptors([authBearerInterceptor])),
     provideRouter(routes),
+    provideRssI18nTranslate(KEYCLOAK_I18N_CONFIG),
     provideZoneChangeDetection({ eventCoalescing: true }),
+    provideAppInitializer(() => inject(RssI18nTranslateService).init()),
     provideAppInitializer(() => {
-      inject(I18nService);
       inject(AuthService).syncUser();
     }),
   ],

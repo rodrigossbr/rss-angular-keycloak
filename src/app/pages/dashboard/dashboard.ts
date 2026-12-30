@@ -10,23 +10,31 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '@core/auth';
-import { I18nService } from '@core/services/i18n/i18n.service';
 import {
   ApiCallResult,
   ProtectedApiService,
 } from '@core/services/protected-api/protected-api.service';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { AppShell, HasRoleDirective, TitleCaseCustomPipe } from '@shared/index';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [JsonPipe, MatIconModule, RouterLink, AppShell, HasRoleDirective, TitleCaseCustomPipe],
+  imports: [
+    JsonPipe,
+    MatIconModule,
+    RouterLink,
+    RssI18nTranslatePipe,
+    AppShell,
+    HasRoleDirective,
+    TitleCaseCustomPipe,
+  ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Dashboard implements OnDestroy {
   protected readonly auth = inject(AuthService);
-  protected readonly i18n = inject(I18nService);
+  private readonly i18n = inject(RssI18nTranslateService);
   private readonly protectedApi = inject(ProtectedApiService);
 
   protected readonly nowSeconds = signal(Math.floor(Date.now() / 1000));
@@ -41,8 +49,8 @@ export class Dashboard implements OnDestroy {
       return null;
     }
     return key === 'updated'
-      ? this.i18n.t().dashboard.refreshUpdatedMsg
-      : this.i18n.t().dashboard.refreshStillValidMsg;
+      ? this.i18n.t('dashboard.refreshUpdatedMsg')
+      : this.i18n.t('dashboard.refreshStillValidMsg');
   });
 
   protected readonly remainingSeconds = computed(() => {

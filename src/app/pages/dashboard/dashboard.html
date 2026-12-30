@@ -1,17 +1,17 @@
 <app-shell>
   <div class="rss-page-header">
     <div>
-      <h1 class="rss-page-title">{{ i18n.t().dashboard.title }}</h1>
+      <h1 class="rss-page-title">{{ 'dashboard.title' | i18nTranslate }}</h1>
       <p class="rss-page-desc">
-        {{ i18n.t().dashboard.descBefore }}<code>&#64;rssbr/state-store</code
-        >{{ i18n.t().dashboard.descAfter }}
+        {{ 'dashboard.descBefore' | i18nTranslate }}<code>&#64;rssbr/state-store</code
+        >{{ 'dashboard.descAfter' | i18nTranslate }}
       </p>
     </div>
 
     <div class="header-actions">
       <a routerLink="/tokens" class="rss-btn rss-btn-secondary">
         <mat-icon>vpn_key</mat-icon>
-        <span>{{ i18n.t().dashboard.inspectJwtBtn }}</span>
+        <span>{{ 'dashboard.inspectJwtBtn' | i18nTranslate }}</span>
       </a>
       <button
         type="button"
@@ -21,7 +21,7 @@
       >
         <mat-icon>autorenew</mat-icon>
         <span>{{
-          refreshing() ? i18n.t().dashboard.refreshingBtn : i18n.t().dashboard.refreshTokenBtn
+          (refreshing() ? 'dashboard.refreshingBtn' : 'dashboard.refreshTokenBtn') | i18nTranslate
         }}</span>
       </button>
     </div>
@@ -40,26 +40,28 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>badge</mat-icon>
-            {{ i18n.t().dashboard.identityTitle }}
+            {{ 'dashboard.identityTitle' | i18nTranslate }}
           </h2>
-          <p class="rss-card-subtitle">{{ i18n.t().dashboard.identitySubtitle }}</p>
+          <p class="rss-card-subtitle">{{ 'dashboard.identitySubtitle' | i18nTranslate }}</p>
         </div>
-        <span class="rss-badge rss-badge-success">{{ i18n.t().dashboard.authenticatedBadge }}</span>
+        <span class="rss-badge rss-badge-success">{{
+          'dashboard.authenticatedBadge' | i18nTranslate
+        }}</span>
       </div>
 
       <dl class="identity-list">
         <div class="identity-item">
-          <dt>{{ i18n.t().dashboard.formattedName }}</dt>
+          <dt>{{ 'dashboard.formattedName' | i18nTranslate }}</dt>
           <dd>{{ auth.fullName() | titleUpperCase }}</dd>
         </div>
         <div class="identity-item">
-          <dt>{{ i18n.t().dashboard.username }}</dt>
+          <dt>{{ 'dashboard.username' | i18nTranslate }}</dt>
           <dd>
             <code>{{ auth.state().username || '—' }}</code>
           </dd>
         </div>
         <div class="identity-item">
-          <dt>{{ i18n.t().dashboard.email }}</dt>
+          <dt>{{ 'dashboard.email' | i18nTranslate }}</dt>
           <dd>{{ auth.state().email || '—' }}</dd>
         </div>
         <div class="identity-item">
@@ -69,7 +71,7 @@
           </dd>
         </div>
         <div class="identity-item">
-          <dt>{{ i18n.t().dashboard.realmRoles }}</dt>
+          <dt>{{ 'dashboard.realmRoles' | i18nTranslate }}</dt>
           <dd class="roles-row">
             @for (role of auth.roles(); track role) {
               <span
@@ -92,9 +94,9 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>timer</mat-icon>
-            {{ i18n.t().dashboard.tokenLifecycleTitle }}
+            {{ 'dashboard.tokenLifecycleTitle' | i18nTranslate }}
           </h2>
-          <p class="rss-card-subtitle">{{ i18n.t().dashboard.tokenLifecycleSubtitle }}</p>
+          <p class="rss-card-subtitle">{{ 'dashboard.tokenLifecycleSubtitle' | i18nTranslate }}</p>
         </div>
         <span class="countdown-pill">{{ formattedCountdown() }}</span>
       </div>
@@ -104,10 +106,11 @@
           <mat-icon>verified</mat-icon>
           <div>
             <strong>
-              {{ i18n.t().dashboard.hasRoleAllowedBefore }}<code>*appHasRole="'admin'"</code
-              >{{ i18n.t().dashboard.hasRoleAllowedAfter }}
+              {{ 'dashboard.hasRoleAllowedBefore' | i18nTranslate
+              }}<code>*appHasRole="'admin'"</code
+              >{{ 'dashboard.hasRoleAllowedAfter' | i18nTranslate }}
             </strong>
-            <p>{{ i18n.t().dashboard.hasRoleAllowedDesc }}</p>
+            <p>{{ 'dashboard.hasRoleAllowedDesc' | i18nTranslate }}</p>
           </div>
         </div>
 
@@ -115,11 +118,13 @@
           <div class="rbac-box rbac-restricted">
             <mat-icon>lock</mat-icon>
             <div>
-              <strong>{{ i18n.t().dashboard.noAdminTitleBefore }}<code>admin</code></strong>
+              <strong
+                >{{ 'dashboard.noAdminTitleBefore' | i18nTranslate }}<code>admin</code></strong
+              >
               <p>
-                {{ i18n.t().dashboard.noAdminDescBefore }}<code>*appHasRole="'admin'"</code
-                >{{ i18n.t().dashboard.noAdminDescMiddle }}<code>roleGuard</code
-                >{{ i18n.t().dashboard.noAdminDescAfter }}
+                {{ 'dashboard.noAdminDescBefore' | i18nTranslate }}<code>*appHasRole="'admin'"</code
+                >{{ 'dashboard.noAdminDescMiddle' | i18nTranslate }}<code>roleGuard</code
+                >{{ 'dashboard.noAdminDescAfter' | i18nTranslate }}
               </p>
             </div>
           </div>
@@ -128,7 +133,7 @@
         <div class="rbac-actions">
           <a routerLink="/admin" class="rss-btn rss-btn-secondary">
             <mat-icon>admin_panel_settings</mat-icon>
-            <span>{{ i18n.t().dashboard.testAdminRouteBtn }}</span>
+            <span>{{ 'dashboard.testAdminRouteBtn' | i18nTranslate }}</span>
           </a>
         </div>
       </div>
@@ -139,12 +144,12 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>http</mat-icon>
-            {{ i18n.t().dashboard.endpointsTitle }}
+            {{ 'dashboard.endpointsTitle' | i18nTranslate }}
           </h2>
           <p class="rss-card-subtitle">
-            {{ i18n.t().dashboard.endpointsSubtitleBefore }}<code>Authorization: Bearer</code
-            >{{ i18n.t().dashboard.endpointsSubtitleMiddle }}<code>HttpClient</code
-            >{{ i18n.t().dashboard.endpointsSubtitleAfter }}
+            {{ 'dashboard.endpointsSubtitleBefore' | i18nTranslate
+            }}<code>Authorization: Bearer</code
+            >{{ 'dashboard.endpointsSubtitleMiddle' | i18nTranslate }}<code>HttpClient</code>
           </p>
         </div>
       </div>
@@ -185,8 +190,9 @@
           </div>
           @if (result.bearerAttached) {
             <p class="bearer-preview">
-              {{ i18n.t().dashboard.bearerInjectedBefore }}<code>authBearerInterceptor</code
-              >{{ i18n.t().dashboard.bearerInjectedAfter }}
+              {{ 'dashboard.bearerInjectedBefore' | i18nTranslate
+              }}<code>authBearerInterceptor</code
+              >{{ 'dashboard.bearerInjectedAfter' | i18nTranslate }}
               <code>Authorization: Bearer &lt;jwt&gt;</code>
             </p>
           }
@@ -194,9 +200,9 @@
         </div>
       } @else {
         <p class="empty-hint">
-          {{ i18n.t().dashboard.endpointsHintBefore }}<strong>Keycloak 26</strong
-          >{{ i18n.t().dashboard.endpointsHintMiddle }}<code>authBearerInterceptor</code
-          >{{ i18n.t().dashboard.endpointsHintAfter }}
+          {{ 'dashboard.endpointsHintBefore' | i18nTranslate }}<strong>Keycloak 26</strong
+          >{{ 'dashboard.endpointsHintMiddle' | i18nTranslate }}<code>authBearerInterceptor</code
+          >{{ 'dashboard.endpointsHintAfter' | i18nTranslate }}
         </p>
       }
     </section>
@@ -206,12 +212,11 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>storage</mat-icon>
-            {{ i18n.t().dashboard.storeTitlePrefix }} &#64;rssbr/state-store
+            {{ 'dashboard.storeTitlePrefix' | i18nTranslate }} &#64;rssbr/state-store
           </h2>
           <p class="rss-card-subtitle">
-            {{ i18n.t().dashboard.storeSubtitleBefore }}<code>localStorage</code
-            >{{ i18n.t().dashboard.storeSubtitleMiddle }}<code>syncTabs: true</code
-            >{{ i18n.t().dashboard.storeSubtitleAfter }}
+            {{ 'dashboard.storeSubtitleBefore' | i18nTranslate }}<code>localStorage</code
+            >{{ 'dashboard.storeSubtitleMiddle' | i18nTranslate }}<code>syncTabs: true</code>
           </p>
         </div>
         <span class="rss-badge rss-badge-info">Signals</span>

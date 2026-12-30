@@ -1,14 +1,14 @@
 <app-shell>
   <div class="rss-page-header">
     <div>
-      <h1 class="rss-page-title">{{ i18n.t().tokens.title }}</h1>
-      <p class="rss-page-desc">{{ i18n.t().tokens.desc }}</p>
+      <h1 class="rss-page-title">{{ 'tokens.title' | i18nTranslate }}</h1>
+      <p class="rss-page-desc">{{ 'tokens.desc' | i18nTranslate }}</p>
     </div>
 
     <div class="token-actions">
       <button type="button" class="rss-btn rss-btn-secondary" (click)="copyToken()">
         <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
-        <span>{{ copied() ? i18n.t().tokens.copiedBtn : i18n.t().tokens.copyBtn }}</span>
+        <span>{{ (copied() ? 'tokens.copiedBtn' : 'tokens.copyBtn') | i18nTranslate }}</span>
       </button>
       <button
         type="button"
@@ -18,7 +18,7 @@
       >
         <mat-icon>autorenew</mat-icon>
         <span>{{
-          refreshing() ? i18n.t().tokens.refreshingBtn : i18n.t().tokens.newTokenBtn
+          (refreshing() ? 'tokens.refreshingBtn' : 'tokens.newTokenBtn') | i18nTranslate
         }}</span>
       </button>
     </div>
@@ -30,9 +30,9 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>code</mat-icon>
-            {{ i18n.t().tokens.encodedTitle }}
+            {{ 'tokens.encodedTitle' | i18nTranslate }}
           </h2>
-          <p class="rss-card-subtitle">{{ i18n.t().tokens.encodedSubtitle }}</p>
+          <p class="rss-card-subtitle">{{ 'tokens.encodedSubtitle' | i18nTranslate }}</p>
         </div>
         <span class="rss-badge rss-badge-info">RS256</span>
       </div>
@@ -56,12 +56,11 @@
         <div>
           <h2 class="rss-card-title">
             <mat-icon>data_object</mat-icon>
-            {{ i18n.t().tokens.decodedTitle }}
+            {{ 'tokens.decodedTitle' | i18nTranslate }}
           </h2>
           <p class="rss-card-subtitle">
-            {{ i18n.t().tokens.decodedSubtitleBefore }}<code>AuthService</code
-            >{{ i18n.t().tokens.decodedSubtitleMiddle }}<code>roleGuard</code
-            >{{ i18n.t().tokens.decodedSubtitleAfter }}
+            {{ 'tokens.decodedSubtitleBefore' | i18nTranslate }}<code>AuthService</code
+            >{{ 'tokens.decodedSubtitleMiddle' | i18nTranslate }}<code>roleGuard</code>
           </p>
         </div>
         <span class="rss-badge rss-badge-success">OIDC Claims</span>

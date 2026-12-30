@@ -4,9 +4,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '@core/auth';
-import { I18nService } from '@core/services/i18n/i18n.service';
 import { ThemeService } from '@core/services/theme/theme.service';
 import { environment } from '@env/environment';
+import { RssI18nTranslatePipe, RssI18nTranslateService } from '@rssbr/i18n-translate';
 import { TitleCaseCustomPipe } from '../../pipes';
 
 @Component({
@@ -17,6 +17,7 @@ import { TitleCaseCustomPipe } from '../../pipes';
     RouterLinkActive,
     MatIconModule,
     MatMenuModule,
+    RssI18nTranslatePipe,
     TitleCaseCustomPipe,
   ],
   templateUrl: './app-shell.html',
@@ -26,7 +27,7 @@ import { TitleCaseCustomPipe } from '../../pipes';
 export class AppShell {
   protected readonly auth = inject(AuthService);
   protected readonly theme = inject(ThemeService);
-  protected readonly i18n = inject(I18nService);
+  protected readonly i18n = inject(RssI18nTranslateService);
 
   protected readonly appVersion = environment.version;
   protected readonly realmName = environment.keycloak.realm;
